@@ -65,7 +65,9 @@ Apex-A-Records zeigen auf die GitHub-Pages-IPs (185.199.108–111.153).
 - E-Mail-Adressen stehen nie im Klartext im Quelltext; alle Mail-Links werden
   per JS zusammengesetzt (Klasse `.mail-link` bzw. Inline-Script im Impressum).
 - Kein pauschaler Spar-Prozentsatz, keine Preise, nichts als "validiert"
-  bezeichnen; nur Hartig und Phenogy sind namentlich nennbare Kunden.
+  bezeichnen.
+- Kunden und Partner nur mit ihrer Zusage namentlich nennen. Zugesagt
+  haben: Hartig, Phenogy, BESS Solutions, Maschinenfabrik Reinhausen.
 
 ## Design
 

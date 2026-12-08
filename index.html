@@ -344,7 +344,8 @@
   }
   .hero h1 { font-size: clamp(30px, 4.2vw, 46px); max-width: 860px; margin-left: auto; margin-right: auto; }
   section#wege { padding: 52px 0 64px; }
-  .routes { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 30px; }
+  .routes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 30px; }
+  @media (max-width: 960px) { .routes { grid-template-columns: 1fr 1fr; } .route:nth-child(3) { grid-column: 1 / -1; } }
   @media (max-width: 720px) { .routes { grid-template-columns: 1fr; } }
   .route { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 24px 26px; background: var(--paper); border: 1px solid #D8E6E4; border-radius: 12px; text-decoration: none; color: var(--ink); transition: border-color .18s ease, transform .18s ease; }
   .route:hover { border-color: var(--teal-light); transform: translateY(-2px); }
@@ -377,6 +378,8 @@
   .nl-follow a { color: var(--teal); }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .ref-logo img.logo-hartig { height: 32px; }
+  .ref-logo img.logo-mr { height: 40px; }
+  .ref-logo img.logo-bess { height: 34px; }
   .wall-img.logo-odca { height: 34px; }
   .wall-img.logo-c13 { height: 48px; max-width: none; }
 
@@ -469,8 +472,8 @@
   <div class="wrap">
     <h2 id="wegeH" class="sr-only"><span class="de">Was der DC Explorer rechnet</span><span class="en">What the DC Explorer calculates</span></h2>
     <p class="lead">
-      <span class="de">Heute klärt meist das Engineering, ob der Netzanschluss reicht oder was ein Speicher kostet, und der Kunde wartet. Der DC Explorer rechnet das im Termin durch, für zwei Arten von Projekten.</span>
-      <span class="en">Today engineering usually works out whether the grid connection is enough or what a battery costs, and the customer waits. The DC Explorer works it out during the meeting, for two kinds of project.</span>
+      <span class="de">Heute klärt meist das Engineering, ob der Netzanschluss reicht oder was ein Speicher kostet, und der Kunde wartet. Der DC Explorer rechnet das im Termin durch, für drei Arten von Projekten.</span>
+      <span class="en">Today engineering usually works out whether the grid connection is enough or what a battery costs, and the customer waits. The DC Explorer works it out during the meeting, for three kinds of project.</span>
     </p>
     <div class="routes">
       <a class="route" href="#how">
@@ -482,6 +485,11 @@
         <span class="route-name"><span class="de">Industriebetrieb</span><span class="en">Manufacturing site</span></span>
         <span class="route-q"><span class="de">Wie weit senkt ein Speicher die Lastspitze? Wann hat er sich bezahlt gemacht?</span><span class="en">How far does a battery lower the peak load? When has it paid for itself?</span></span>
         <span class="route-go"><span class="de">Beispiel eines Metallbetriebs <span aria-hidden="true">→</span></span><span class="en">Example: a metalworking company <span aria-hidden="true">→</span></span></span>
+      </a>
+      <a class="route" href="https://outlook.office.com/bookwithme/user/9130846c184547bda8a00d228ad83d8a%40kodnyx.com?anonymous&amp;ep=bwmEmailSignature" target="_blank" rel="noopener">
+        <span class="route-name"><span class="de">Gewerbe und Handel</span><span class="en">Commercial and retail</span></span>
+        <span class="route-q"><span class="de">Ein Fachmarkt bekommt Ladesäulen: Reicht der Anschluss? Was kostet das?</span><span class="en">A retail store adds charge points: is the grid connection enough? What does it cost?</span></span>
+        <span class="route-go"><span class="de">An Ihrem Projekt zeigen <span aria-hidden="true">→</span></span><span class="en">See it with your project <span aria-hidden="true">→</span></span></span>
       </a>
     </div>
   </div>
@@ -577,9 +585,11 @@
       <ul class="mlist">
         <li><span class="de"><b>Depot:</b> Wann welcher Lkw lädt, was die PV liefert, was der Speicher aufnimmt und abgibt und was aus dem Netz kommt.</span><span class="en"><b>Depot:</b> when each truck charges, what the PV delivers, what the battery takes in and gives out, and what comes from the grid.</span></li>
         <li><span class="de"><b>Industriebetrieb:</b> Grundlage ist der Lastgang aus dem Stromzähler. Der Speicher wird so ausgelegt, dass die Spitze sinkt.</span><span class="en"><b>Manufacturing site:</b> the basis is the load profile from the electricity meter. The battery is sized to lower the peak.</span></li>
+        <li><span class="de"><b>Gewerbe und Handel:</b> Grundlage ist der Lastgang. Liegt keiner vor, rechnet der DC Explorer mit einem Standardlastprofil für die Art des Betriebs.</span><span class="en"><b>Commercial and retail:</b> the basis is the load profile. Where there is none, the DC Explorer uses a standard load profile for the type of business.</span></li>
         <li><span class="de"><b>Sonne:</b> Einstrahlung aus Wetterdaten für diesen Standort.</span><span class="en"><b>Sun:</b> irradiance from weather data for this site.</span></li>
         <li><span class="de"><b>Netzentgelte:</b> Aktuelle Tarife und Leistungspreis des Netzbetreibers vor Ort, für Deutschland, Österreich, die Schweiz und die Türkei.</span><span class="en"><b>Network fees:</b> current tariffs and demand charge of the local grid operator, for Germany, Austria, Switzerland and Turkey.</span></li>
         <li><span class="de"><b>Gesamtkosten (TCO) über 15&nbsp;Jahre:</b> Investition, Betrieb, Energie und Alterung der Batterie, bei Depots im Vergleich zum Diesel.</span><span class="en"><b>Total cost of ownership (TCO) over 15&nbsp;years:</b> investment, operation, energy and battery ageing, for depots compared with diesel.</span></li>
+        <li><span class="de"><b>Gegengerechnet:</b> Wir haben die Rechnung mit zwei offenen Programmen (Open Source) nachgestellt, die Steuerung des Speichers mit OpenEMS und das Laden der Fahrzeuge mit SpiceEV.</span><span class="en"><b>Cross-checked:</b> we reproduced the calculation with two open-source tools, the battery control with OpenEMS and the vehicle charging with SpiceEV.</span></li>
       </ul>
       <p><span class="de">Das Ergebnis ist eine Abschätzung für die frühe Phase eines Projekts, keine Detailplanung und kein Angebot.</span><span class="en">The result is an estimate for the early phase of a project, not detailed planning and not a quote.</span></p>
       <p><span class="de">Der DC Explorer und die Daten Ihrer Kunden liegen auf Servern in Nürnberg.</span><span class="en">The DC Explorer and your customers' data sit on servers in Nuremberg, Germany.</span></p>
@@ -592,12 +602,30 @@
     <h2><span class="de">Referenzen</span><span class="en">References</span></h2>
     <div class="refs">
       <div class="ref-card">
+        <div class="ref-logo on-teal"><img class="logo-mr" src="assets/reinhausen-white.svg" alt="Maschinenfabrik Reinhausen" /></div>
+        <span class="ref-tag"><span class="de">Software im Einsatz</span><span class="en">Software in use</span></span>
+        <h3><a href="https://www.reinhausen.com/" target="_blank" rel="noopener">Maschinenfabrik Reinhausen GmbH</a></h3>
+        <p>
+          <span class="de">Der Hersteller aus Regensburg baut Technik für Transformatoren und Stromnetze, dazu Speicher und Gleichstromtechnik.</span>
+          <span class="en">The Regensburg manufacturer builds equipment for transformers and power grids, as well as storage and DC technology.</span>
+        </p>
+      </div>
+      <div class="ref-card">
         <div class="ref-logo on-teal"><img src="assets/phenogy.png" alt="Phenogy" /></div>
         <span class="ref-tag"><span class="de">Software im Einsatz</span><span class="en">Software in use</span></span>
         <h3><a href="https://www.phenogy.com/" target="_blank" rel="noopener">Phenogy AG</a></h3>
         <p>
           <span class="de">Phenogy stellt Natrium-Ionen-Speicher her. Der Vertrieb setzt eine eigene Version des DC Explorers ein.</span>
           <span class="en">Phenogy makes sodium-ion batteries. Its sales team uses its own version of the DC Explorer.</span>
+        </p>
+      </div>
+      <div class="ref-card">
+        <div class="ref-logo on-teal"><img class="logo-bess" src="assets/bess-solutions-white.png" alt="BESS Solutions" /></div>
+        <span class="ref-tag"><span class="de">Software im Einsatz</span><span class="en">Software in use</span></span>
+        <h3><a href="https://bess-solutions.de/" target="_blank" rel="noopener">BESS Solutions</a></h3>
+        <p>
+          <span class="de">BESS Solutions plant für Unternehmen Batteriespeicher auf Natrium-Ionen-Basis, von der Analyse bis zum Betrieb. Der Vertrieb rechnet mit einer eigenen Version des DC Explorers.</span>
+          <span class="en">BESS Solutions plans sodium-ion battery storage for businesses, from the first analysis to operation. Its sales team works with its own version of the DC Explorer.</span>
         </p>
       </div>
       <div class="ref-card">
