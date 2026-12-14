@@ -52,9 +52,8 @@ Apex-A-Records zeigen auf die GitHub-Pages-IPs (185.199.108–111.153).
   `whitepaper/` im Repo anlegen, sonst leitet GitHub Pages auf `/whitepaper/` um.
 - `imprint.html`, `datenschutz.html` — Rechtstexte, eigenes Nav zurück zu `index.html`
 - `assets/` — Bilder der Relaunch-Seite (Partner-Logos, Referenz-Logos, Favicons)
-- `app/` — Demos (`dc_diagnostic_demo.html`, `smartere-demo.html`) plus
-  Hersteller-Logos. **`app/smartere-demo.html` wird in Outreach-Mails als
-  Demo-Link verschickt und muss erreichbar bleiben.**
+- `app/` — Demo `dc_diagnostic_demo.html` plus Hersteller-Logos. Die alte
+  Smarter-E-Demo (`smartere-demo.html`) wurde im Dezember 2026 gelöscht.
 - Die Altstände (alter Einspar-Rechner, `index_old.html`, `test.html`, Decks
   usw.) wurden im August 2026 gelöscht; alles liegt in der Git-Historie.
 
@@ -67,7 +66,7 @@ Apex-A-Records zeigen auf die GitHub-Pages-IPs (185.199.108–111.153).
 - Kein pauschaler Spar-Prozentsatz, keine Preise, nichts als "validiert"
   bezeichnen.
 - Kunden und Partner nur mit ihrer Zusage namentlich nennen. Zugesagt
-  haben: Hartig, Phenogy, BESS Solutions, Maschinenfabrik Reinhausen.
+  haben: Hartig, Phenogy, BESS Solutions, Reinhausen.
 
 ## Design
 
