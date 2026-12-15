@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex"><!-- online nur per Deep Link, bis kodnyx.com das Spiel verlinkt -->
+  <title>Energiepark</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stage">
+    <img id="bg" alt="">
+    <svg id="hotspots"></svg>
+    <svg id="cables"><g id="cables-grid"></g><g id="cables-dc"></g></svg>
+    <div id="buildings-layer"></div>
+    <div id="fx-layer"><div id="bin" hidden></div></div>
+    <div id="labels-layer"></div>
+
+    <div id="hud">
+      <div class="panel" id="solar">
+        <div class="bar-head"><span id="solar-label"></span><span id="solar-value"></span></div>
+        <div id="solar-bar"><div id="solar-fill"></div></div>
+      </div>
+      <div class="panel" id="euro">
+        <div class="bar-head"><span id="euro-label"></span></div>
+        <div class="euro-value"><span id="euro-coin"></span><span id="euro-text"></span></div>
+      </div>
+      <div class="panel" id="trucks" hidden></div>
+    </div>
+
+    <button class="pixel-btn" id="build-btn" hidden>Bauen</button>
+    <button class="pixel-btn" id="finish-btn" hidden></button>
+    <div class="panel" id="build-banner" hidden></div>
+    <aside class="panel" id="build-menu" aria-hidden="true">
+      <div class="menu-title">Bauen</div>
+      <div id="build-list"></div>
+      <div class="menu-hint">Wähle ein Gebäude.</div>
+    </aside>
+
+    <div id="start-overlay">
+      <div class="panel" id="mission"></div>
+      <button class="pixel-btn big" id="start-btn"></button>
+    </div>
+
+    <div id="finale" hidden>
+      <div class="panel dialog success">
+        <div class="dialog-title" id="finale-title"></div>
+        <div id="finale-lines"></div>
+        <div id="credits"></div>
+        <div class="dialog-buttons">
+          <button class="pixel-btn secondary" id="finale-credits"></button>
+          <button class="pixel-btn secondary" id="finale-resume"></button>
+          <button class="pixel-btn" id="finale-replay"></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="dialog-backdrop" hidden>
+      <div class="panel dialog" id="dialog" role="dialog" aria-modal="true">
+        <div class="dialog-title" id="dialog-title"></div>
+        <div class="dialog-text" id="dialog-text"></div>
+        <div class="loading" id="dialog-loading" hidden><div class="loading-fill"></div></div>
+        <div class="dialog-buttons" id="dialog-buttons"></div>
+      </div>
+    </div>
+
+    <div id="debug-panel" hidden></div>
+  </div>
+
+  <script src="story.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

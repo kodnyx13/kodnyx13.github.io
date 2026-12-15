@@ -1,0 +1,328 @@
+/* Jersey 10 (SIL OFL 1.1, assets/fonts/OFL-Jersey10.txt): gut lesbare Pixel-Schrift, ein Schnitt.
+   Sie läuft schmal und klein, deshalb vergrößert font-size-adjust alle Größen auf eine feste x-Höhe. */
+@font-face {
+  font-family: "Jersey";
+  src: url("assets/fonts/Jersey10-Regular.ttf") format("truetype");
+}
+
+:root {
+  --ink: #15193a;
+  --paper: #e4ddcb;
+  --paper-light: #f7f3e8;
+  --paper-dark: #a49d8a;
+  --red: #e8141c;
+  --red-dark: #8c0a10;
+}
+
+* { box-sizing: border-box; }
+button, a { font-size-adjust: inherit; font-synthesis: inherit; letter-spacing: inherit; } /* Knöpfe erben das sonst nicht */
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0d0f1f;
+  font-family: "Jersey", "Segoe UI", sans-serif;
+  font-size-adjust: 0.62;
+  font-synthesis: none; /* kein künstliches Fett, die Schrift hat nur einen Schnitt */
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  user-select: none;
+}
+
+/* Bühne in Bildpixeln (1672 × 941); game.js skaliert sie passend ins Fenster */
+#stage {
+  position: fixed; /* fixed: sonst macht die 1672 px breite Bühne das Layout auf Handys breiter, und das Bild rutscht weg */
+  left: 0;
+  top: 0;
+  width: 1672px;
+  height: 941px;
+  transform-origin: 0 0;
+  overflow: hidden;
+}
+
+#bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+#hotspots { position: absolute; inset: 0; width: 100%; height: 100%; }
+#hotspots polygon { fill: transparent; stroke: none; }
+body.started #hotspots polygon.click { cursor: pointer; }
+body.started #hotspots polygon.click:hover { fill: rgba(255, 255, 255, 0.12); }
+
+/* Bauplätze */
+#hotspots polygon.tile { pointer-events: none; }
+body.building #hotspots polygon.click { pointer-events: none; } /* im Baumodus gehen Klicks an die Felder */
+body.building #hotspots polygon.tile.free { pointer-events: auto; cursor: pointer; fill: rgba(255, 255, 160, 0.18); stroke: #fff6a0; stroke-width: 4; stroke-dasharray: 14 10; animation: tile-pulse 1s steps(2) infinite; }
+body.building #hotspots polygon.tile.free:hover { fill: rgba(255, 255, 160, 0.45); }
+@keyframes tile-pulse { 50% { stroke: #ffffff; } }
+
+/* Pixel-Kasten wie im Mockup */
+.panel {
+  background: var(--paper);
+  border: 5px solid var(--ink);
+  border-radius: 6px;
+  box-shadow:
+    inset 4px 4px 0 var(--paper-light),
+    inset -4px -4px 0 var(--paper-dark),
+    0 5px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* HUD oben: links genutzter Solarstrom, rechts Erlös */
+#hud #solar {
+  position: absolute;
+  left: 8px; top: 8px; width: 900px; height: 170px;
+  padding: 12px 30px 18px;
+}
+.bar-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 42px; line-height: 1; }
+#solar-bar {
+  margin-top: 12px;
+  height: 58px;
+  background: var(--ink);
+  border: 4px solid var(--ink);
+  border-radius: 8px;
+  padding: 4px;
+}
+#solar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 3px;
+  /* Segmente mit dunklen Fugen; Farbe nach Stand: rot, gelb, grün */
+  --seg: var(--red); --seg-dark: var(--red-dark);
+  background: repeating-linear-gradient(90deg, var(--seg) 0 28px, var(--seg-dark) 28px 32px);
+  transition: width 1.2s steps(12);
+}
+#solar[data-level="mid"] #solar-fill { --seg: #ffc21a; --seg-dark: #b07f00; }
+#solar[data-level="high"] #solar-fill { --seg: #3fd45a; --seg-dark: #1f8f34; }
+#solar.flash #solar-fill { animation: flash 0.25s steps(1) 6; }
+@keyframes flash { 50% { filter: brightness(1.9); } }
+
+/* Euro-Leiste */
+#hud #euro {
+  position: absolute; left: 920px; top: 8px; width: 744px; height: 170px;
+  padding: 12px 30px 18px; white-space: nowrap;
+}
+.euro-value { display: flex; align-items: center; gap: 16px; font-size: 44px; line-height: 1; margin-top: 10px; }
+#euro-coin svg { width: 50px; height: 50px; display: block; }
+#euro.bump { animation: bump 0.4s steps(4); }
+#euro.ping #euro-coin svg { animation: bump 0.25s steps(2); }
+
+/* Mission steht nur auf dem Startbild, die Schilder auch */
+#mission { padding: 18px 48px; font-size: 84px; font-weight: 700; text-align: center; }
+body.started #labels-layer { display: none; }
+
+/* Schilder auf der Karte */
+.map-label {
+  position: absolute;
+  padding: 8px 22px 8px 14px;
+  font-size: 46px; font-weight: 700;
+  display: flex; align-items: center; gap: 12px;
+  white-space: nowrap;
+}
+.map-label svg { width: 60px; height: 60px; flex: none; }
+
+/* Gebäude */
+#buildings-layer, #labels-layer { position: absolute; inset: 0; pointer-events: none; }
+#buildings-layer { z-index: 1; } /* eigener Stapel: zIndex der Gebäude bleibt innen */
+#labels-layer { z-index: 2; }
+#hud { position: relative; z-index: 3; }
+.placed {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  animation: drop 0.5s steps(5);
+}
+.placed img, .placed svg { display: block; }
+.placed.glow { animation: glow 0.9s steps(6); }
+@keyframes glow { 30% { filter: brightness(1.45) drop-shadow(0 0 10px #fff6a0); } }
+@keyframes drop { from { transform: translate(-50%, -140%); opacity: 0; } }
+
+/* Bauen-Knopf und Menü */
+.pixel-btn {
+  font-family: inherit; font-weight: 700; color: var(--ink);
+  background: #ffd23a;
+  border: 5px solid var(--ink); border-radius: 6px;
+  box-shadow: inset 4px 4px 0 #fff3b0, inset -4px -4px 0 #c79a00, 0 5px 0 rgba(0, 0, 0, 0.4);
+  padding: 10px 26px; font-size: 38px; cursor: pointer;
+}
+.pixel-btn:hover { filter: brightness(1.08); }
+.pixel-btn:active { transform: translateY(3px); box-shadow: inset 4px 4px 0 #fff3b0, inset -4px -4px 0 #c79a00; }
+.pixel-btn.secondary { background: var(--paper); box-shadow: inset 4px 4px 0 var(--paper-light), inset -4px -4px 0 var(--paper-dark), 0 5px 0 rgba(0, 0, 0, 0.4); }
+.pixel-btn.big { font-size: 96px; padding: 20px 80px; animation: blink 1.2s steps(1) infinite; }
+@keyframes blink { 50% { filter: brightness(1.25); } }
+
+#build-btn { position: absolute; right: 24px; top: 192px; z-index: 5; }
+#finish-btn { position: absolute; left: 8px; top: 290px; z-index: 5; } /* unter dem Lkw-Zähler, weg von den Bauplätzen */
+.pixel-btn:disabled { opacity: 0.45; cursor: default; }
+a.pixel-btn { text-decoration: none; display: inline-block; }
+#build-banner {
+  position: absolute; right: 24px; top: 192px; z-index: 5;
+  padding: 10px 22px; font-size: 32px; font-weight: 700;
+  background: #ffd23a; cursor: pointer;
+}
+#build-banner[hidden] { display: none; }
+#build-menu {
+  position: absolute;
+  top: 192px; right: 24px; width: 520px;
+  padding: 18px;
+  z-index: 6;
+  transform: translateX(580px);
+  transition: transform 0.35s steps(7);
+}
+#build-menu.open { transform: translateX(0); }
+.menu-title { font-size: 40px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+.menu-close { font-family: inherit; font-size: 36px; font-weight: 700; background: none; border: none; cursor: pointer; color: var(--ink); }
+.build-item {
+  display: flex; align-items: center; gap: 14px;
+  width: 100%;
+  margin-bottom: 10px; padding: 8px 12px;
+  font-family: inherit; font-size: 30px; font-weight: 700; color: var(--ink); text-align: left;
+  background: var(--paper-light);
+  border: 4px solid var(--ink); border-radius: 4px; cursor: pointer;
+}
+.build-item:hover { background: #fff; }
+.build-item .thumb { width: 72px; height: 56px; flex: none; display: flex; align-items: center; justify-content: center; }
+.build-item .thumb img, .build-item .thumb svg { max-width: 72px; max-height: 56px; }
+.build-item .name { flex: 1; }
+.build-item .count { font-size: 28px; opacity: 0.75; }
+.menu-hint { font-size: 24px; min-height: 30px; }
+
+/* Start */
+#start-overlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; gap: 28px; align-items: center; justify-content: flex-end;
+  padding-bottom: 24px; /* unten, damit die Schilder auf der Karte frei bleiben */
+  background: rgba(13, 15, 31, 0.25);
+  z-index: 8;
+}
+body.started #start-overlay { display: none; }
+
+/* Pop-ups */
+#dialog-backdrop {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(13, 15, 31, 0.45);
+  z-index: 10;
+}
+#dialog-backdrop[hidden] { display: none; }
+.dialog { width: 1100px; padding: 0 0 30px; animation: pop 0.25s steps(4); overflow: hidden; }
+@keyframes pop { from { transform: scale(0.6); } }
+.dialog-title {
+  background: var(--ink); color: var(--paper-light);
+  font-size: 40px; font-weight: 700;
+  padding: 10px 28px; margin-bottom: 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+.dialog.error .dialog-title { background: var(--red); color: #fff; }
+.dialog.error .dialog-title::before { content: "!"; display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; background: #ffd23a; color: var(--ink); border: 4px solid var(--ink); }
+.dialog-text { font-size: 50px; line-height: 1.3; padding: 0 36px; }
+.dialog-buttons { display: flex; flex-wrap: wrap; gap: 20px; justify-content: flex-end; padding: 28px 36px 0; }
+.dialog-buttons .pixel-btn { white-space: nowrap; }
+.dialog-buttons:empty { display: none; }
+.dialog-buttons.stacked { justify-content: space-between; align-items: flex-end; }
+.dialog-buttons .actions { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.loading { margin: 28px 36px 0; height: 44px; background: var(--ink); padding: 5px; border-radius: 6px; }
+.loading-fill { height: 100%; width: 0; background: repeating-linear-gradient(90deg, #3fd45a 0 24px, #1f8f34 24px 28px); }
+.loading.run .loading-fill { animation: load var(--load-ms, 2500ms) steps(20) forwards; }
+@keyframes load { to { width: 100%; } }
+
+/* Editiermodus (Taste D) */
+body.debug #hotspots polygon.click { fill: rgba(255, 0, 255, 0.25); stroke: #ff00ff; stroke-width: 3; }
+body.debug #hotspots polygon.tile { stroke: #00e5ff; stroke-width: 3; fill: rgba(0, 229, 255, 0.12); }
+#debug-panel {
+  position: absolute; left: 12px; bottom: 12px; z-index: 20;
+  background: rgba(0, 0, 0, 0.8); color: #0f0;
+  font: 22px/1.3 Consolas, monospace; padding: 10px 14px; white-space: pre;
+}
+
+/* ---------- Bauabschnitt 3 ---------- */
+
+/* Klickfläche eines gebauten Gebäudes, im Baumodus aus wie alle Hotspots */
+body.started #hotspots polygon.building-hit:hover { fill: rgba(255, 255, 255, 0.15); }
+.build-item:disabled { opacity: 0.45; cursor: default; }
+.build-item:disabled:hover { background: var(--paper-light); }
+
+/* Kabel: eigene Ebene unter den Gebäuden, nimmt keine Klicks */
+#cables { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#cables path { fill: none; stroke-linejoin: round; stroke-linecap: square; }
+#cables .outline { stroke: var(--ink); stroke-width: 11; }
+#cables .core { stroke: #8a8f99; stroke-width: 5; }
+#cables g.cable { transition: opacity 0.8s; }
+#cables g.cable.gone { opacity: 0; }
+#cables-dc .outline { stroke-width: 15; }
+#cables-dc .core { stroke: var(--dc, #ffb300); stroke-width: 8; }
+#cables-dc .flow { stroke: #fff6a0; stroke-width: 4; stroke-dasharray: 8 18; animation: dc-flow 0.6s linear infinite; }
+@keyframes dc-flow { to { stroke-dashoffset: -26; } }
+.dc-hub {
+  position: absolute; width: 108px; height: 60px; margin: -30px 0 0 -54px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 700; color: var(--ink);
+  background: var(--ink);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.dc-hub::before { /* Füllung innen, die dunkle Fläche dahinter bildet den Rand */
+  content: ""; position: absolute; inset: 6px 11px; background: #ffb300;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); z-index: -1;
+}
+.dc-hub { isolation: isolate; animation: pop 0.3s steps(3); }
+
+/* Lkw-Zähler */
+#hud #trucks {
+  position: absolute; left: 8px; top: 190px;
+  padding: 6px 20px; font-size: 40px; font-weight: 700;
+  display: flex; align-items: center; gap: 12px;
+}
+#hud #trucks[hidden] { display: none; }
+#trucks svg { width: 64px; height: 40px; }
+#trucks.bump { animation: bump 0.4s steps(4); }
+@keyframes bump { 50% { transform: scale(1.15); } }
+
+/* Effekte: Sterne, Strompakete, Müll-Ecke */
+#fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.sparkle { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; animation: sparkle 0.5s steps(2) 6 forwards; }
+.sparkle svg { width: 100%; height: 100%; }
+@keyframes sparkle { 0% { transform: scale(0.5); opacity: 1; } 50% { transform: scale(1.2); } 100% { opacity: 0; } }
+.coin { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+.coin svg { width: 100%; height: 100%; display: block; }
+.packet {
+  position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px;
+  background: #ffd23a; border: 3px solid var(--ink);
+  box-shadow: 0 0 10px 2px rgba(255, 246, 160, 0.9);
+}
+#bin {
+  position: absolute; width: 112px; height: 78px; transform: translate(-50%, -100%);
+  background: repeating-linear-gradient(90deg, #56616d 0 14px, #46505b 14px 18px);
+  border: 5px solid var(--ink); border-radius: 4px 4px 2px 2px;
+}
+#bin::before { /* Deckel */
+  content: ""; position: absolute; left: -12px; right: -12px; top: -20px; height: 14px;
+  background: #3a434d; border: 5px solid var(--ink); border-radius: 3px;
+}
+#bin[hidden] { display: none; }
+#bin.has-image { width: 200px; height: auto; background: none; border: none; }
+#bin.has-image::before { display: none; }
+#bin img { display: block; width: 200px; }
+#bin.gulp { animation: gulp 0.3s steps(3); }
+@keyframes gulp { 50% { transform: translate(-50%, -100%) scale(1.08); } }
+
+/* Abschluss-Screen */
+#finale {
+  position: absolute; inset: 0; z-index: 12;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(13, 15, 31, 0.55);
+}
+#finale[hidden] { display: none; }
+#finale .dialog { width: 1180px; }
+.dialog.success .dialog-title { background: #1f8f34; color: #fff; font-size: 64px; justify-content: center; padding: 18px 28px; }
+#finale-lines, #credits { padding: 0 48px; }
+#finale.credits #finale-lines, #finale:not(.credits) #credits, #finale.credits #finale-resume { display: none; }
+.credit { display: flex; align-items: center; gap: 30px; margin: 14px 0; }
+.credit img { width: 288px; image-rendering: pixelated; flex: none; } /* Logos 96 px breit, also genau 3-fach */
+.credit-name { font-size: 50px; }
+.credit-org { font-size: 36px; opacity: 0.8; }
+.credit-foot { display: flex; align-items: center; gap: 30px; margin-top: 14px; }
+.credit-note { font-size: 34px; flex: 1; }
+.credit-note a { color: #1f6fb0; }
+.credit-qr { margin: 0; text-align: center; flex: none; }
+.credit-qr img { display: block; image-rendering: pixelated; border: 5px solid var(--ink); background: #fff; }
+.credit-qr figcaption { font-size: 26px; margin-top: 6px; }
+#finale-lines div { font-size: 46px; font-weight: 700; margin: 10px 0; white-space: nowrap; }
+#finale-lines div:last-child { color: #8c0a10; }
