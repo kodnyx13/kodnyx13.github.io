@@ -7,6 +7,9 @@
  * ("next") oder einer Klickfläche ("open") darauf zeigen.
  */
 window.STORY = {
+  // Sprache dieser Datei. Englisch steht in story-en.js (nur Texte, gleiche Schlüssel) und überschreibt diese hier.
+  lang: "de",
+  locale: "de-DE", // Zahlen- und Euro-Format
   background: "assets/start.png",
   width: 1672,
   height: 941,
@@ -39,7 +42,7 @@ window.STORY = {
 
   // Pop-ups. type: "info" (Standard) oder "error".
   // buttons: { label, next: "<dialog-id>" } oder { label, close: true }
-  //          oder { label, action: "fleet" | "dc" } (Flotte +5, Gleichstrom verbinden)
+  //          oder { label, action: "fleet" | "dc" | "finish" } (Flotte +5, Gleichstrom verbinden, Mission abschließen)
   // {trucks}, {used}, {usedStart}, {euro}, {euroStart} im Text werden durch die aktuellen Werte ersetzt
   // loading: Millisekunden Ladebalken, danach automatisch weiter zu "next"
   // effect: { used: +Prozentpunkte, flash: true } wird beim Öffnen ausgeführt
@@ -106,6 +109,12 @@ window.STORY = {
       title: "Gleichstromnetz verbunden",
       text: "Weniger Umwandlungsverluste.",
       buttons: [{ label: "Weiter", close: true }]
+    },
+    // Kommt einmal von selbst, wenn nichts mehr zu tun ist (alles gebaut, alle Aktionen erledigt, Gleichstromnetz steht)
+    "ende": {
+      title: "Alles gebaut",
+      text: "Dein Energiepark ist fertig. Mission abschließen?",
+      buttons: [{ label: "Mission abschließen", action: "finish" }, { label: "Weiterbauen", close: true }]
     }
   },
 
@@ -145,6 +154,31 @@ window.STORY = {
   buildingAsk: "Was soll hier passieren?",
   buildingDone: "Hier ist alles erledigt.",
 
+  // Texte der Oberfläche. {name} und {n} werden ersetzt.
+  ui: {
+    next: "Weiter",
+    close: "Schließen",
+    closeMenu: "Menü schließen",
+    buildBanner: "Baue: {name}. Klicke ein Feld (Esc = abbrechen)",
+    noTiles: "Keine freien Felder mehr (Esc)",
+    percent: "{n} %",
+    buildButton: "Bauen",
+    buildTitle: "Bauen",
+    buildHint: "Wähle ein Gebäude.",
+    qrAlt: "QR-Code zum Spiel online"
+  },
+
+  // Spielmenü (Knopf unten rechts oder Esc): wie in alten Spielen
+  menu: {
+    button: "Menü",
+    title: "Menü",
+    resume: "Weiterspielen",
+    finish: "Mission abschließen",
+    credits: "Credits",
+    language: "Deutsch / English", // ein Klick wechselt die Sprache
+    restart: "Neu starten"
+  },
+
   // Kabel: jedes gebaute Gebäude bekommt ein graues Kabel zum Umspannwerk (Punkt am Boden davor)
   cables: { substation: [1500, 488], pv: [835, 470] },
 
@@ -156,7 +190,7 @@ window.STORY = {
   dc: { requires: "batteriespeicher", connects: ["batteriespeicher", "ladepark"], effect: { used: 6 },
         color: "#ffb300" },
 
-  // Abschluss: Taste M oder Knopf „Mission abschließen“ (erscheint nach dem Gleichstromnetz).
+  // Abschluss: Spielmenü, Taste M oder Knopf „Mission abschließen“ (erscheint nach dem Gleichstromnetz).
   // {usedStart}, {used}, {euroStart}, {euro}, {trucks} werden ersetzt.
   finale: {
     title: "Mission erfüllt",

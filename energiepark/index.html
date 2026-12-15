@@ -28,13 +28,13 @@
       <div class="panel" id="trucks" hidden></div>
     </div>
 
-    <button class="pixel-btn" id="build-btn" hidden>Bauen</button>
+    <button class="pixel-btn" id="build-btn" hidden></button>
     <button class="pixel-btn" id="finish-btn" hidden></button>
     <div class="panel" id="build-banner" hidden></div>
     <aside class="panel" id="build-menu" aria-hidden="true">
-      <div class="menu-title">Bauen</div>
+      <div class="menu-title"><span id="build-title"></span></div>
       <div id="build-list"></div>
-      <div class="menu-hint">Wähle ein Gebäude.</div>
+      <div class="menu-hint" id="build-hint"></div>
     </aside>
 
     <div id="start-overlay">
@@ -55,6 +55,20 @@
       </div>
     </div>
 
+    <button class="pixel-btn secondary" id="menu-btn" hidden></button>
+    <div id="game-menu" hidden>
+      <div class="panel dialog" role="dialog" aria-modal="true">
+        <div class="dialog-title" id="game-menu-title"></div>
+        <div class="game-menu-list">
+          <button class="pixel-btn" id="gm-resume"></button>
+          <button class="pixel-btn secondary" id="gm-finish"></button>
+          <button class="pixel-btn secondary" id="gm-credits"></button>
+          <button class="pixel-btn secondary" id="gm-language"></button>
+          <button class="pixel-btn secondary" id="gm-restart"></button>
+        </div>
+      </div>
+    </div>
+
     <div id="dialog-backdrop" hidden>
       <div class="panel dialog" id="dialog" role="dialog" aria-modal="true">
         <div class="dialog-title" id="dialog-title"></div>
@@ -68,6 +82,7 @@
   </div>
 
   <script src="story.js"></script>
+  <script src="story-en.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

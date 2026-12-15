@@ -2,7 +2,10 @@
 (function () {
   "use strict";
 
-  var S = window.STORY;
+  // Deutsch steht in story.js, Englisch (nur Texte) in story-en.js. S ist immer die aktive Fassung.
+  var DE = window.STORY;
+  var S = DE;
+  var LANG_KEY = "energiepark-lang";
   var NS = "http://www.w3.org/2000/svg";
   var $ = function (id) { return document.getElementById(id); };
 
@@ -24,6 +27,45 @@
   function toStage(ev) {
     var r = stage.getBoundingClientRect();
     return [Math.round((ev.clientX - r.left) / scale), Math.round((ev.clientY - r.top) / scale)];
+  }
+
+  /* ---------- Sprache ---------- */
+  // Übersetzung über das Original legen: Objekte Schlüssel für Schlüssel, Listen Eintrag für Eintrag
+  function merge(base, over) {
+    if (over === undefined || over === null) return base;
+    if (Array.isArray(base) && Array.isArray(over)) {
+      return base.map(function (x, i) { return merge(x, over[i]); });
+    }
+    if (base && typeof base === "object" && typeof over === "object" && !Array.isArray(over)) {
+      var o = {}, k;
+      for (k in base) o[k] = base[k];
+      for (k in over) o[k] = merge(base[k], over[k]);
+      return o;
+    }
+    return over;
+  }
+
+  // Reihenfolge: ?lang= im Link, dann die gemerkte Wahl, sonst die Browsersprache (Deutsch oder Englisch)
+  function pickLang() {
+    var m = /[?&]lang=(de|en)\b/i.exec(location.search);
+    if (m) return m[1].toLowerCase();
+    try { var saved = localStorage.getItem(LANG_KEY); if (saved === "de" || saved === "en") return saved; } catch (e) {}
+    return /^de\b/i.test(navigator.language || "de") ? "de" : "en";
+  }
+
+  function setLang(lang) {
+    S = lang === "en" && window.STORY_EN ? merge(DE, window.STORY_EN) : DE;
+    document.documentElement.lang = S.lang;
+  }
+
+  // Im Menü umschalten: Spielstand bleibt, offene Pop-ups und Bauauswahl gehen zu, alle Texte neu
+  function switchLang() {
+    closeDialog();
+    closeMenu();
+    setLang(S.lang === "en" ? "de" : "en");
+    // nur die Wahl im Menü merken, nicht ?lang= oder die Browsersprache
+    try { localStorage.setItem(LANG_KEY, S.lang); } catch (e) {}
+    applyTexts();
   }
 
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
@@ -87,22 +129,45 @@
     return [[t[0], t[1] - hh], [t[0] + hw, t[1]], [t[0], t[1] + hh], [t[0] - hw, t[1]]];
   }
 
-  function setup() {
+  // Alle sichtbaren Texte aus der aktiven Sprache setzen (beim Start und beim Umschalten)
+  function applyTexts() {
     document.title = S.mission.replace(/^Mission:\s*/, "");
-    $("bg").src = S.background;
-    stage.style.width = S.width + "px";
-    stage.style.height = S.height + "px";
     $("mission").textContent = S.mission;
     $("solar-label").textContent = S.bar.label;
     $("start-btn").textContent = S.startButton;
-    $("finale-title").textContent = S.finale.title;
     $("finish-btn").textContent = S.finale.finishButton;
     $("finale-replay").textContent = S.finale.replay;
     $("finale-resume").textContent = S.finale.resume;
-    $("cables").style.setProperty("--dc", S.dc.color);
     $("euro-label").textContent = S.euro.label;
-    $("euro-coin").innerHTML = ICONS.coin;
+    $("build-btn").textContent = S.ui.buildButton;
+    $("build-title").textContent = S.ui.buildTitle;
+    $("build-hint").textContent = S.ui.buildHint;
+    document.querySelector(".menu-close").title = S.ui.closeMenu;
+    S.labels.forEach(function (l) {
+      document.querySelector('.map-label[data-id="' + l.id + '"] span').textContent = l.text;
+    });
+    S.buildings.forEach(function (b) {
+      document.querySelector('.build-item[data-id="' + b.id + '"] .name').textContent = b.name;
+    });
+    $("menu-btn").textContent = S.menu.button;
+    $("game-menu-title").textContent = S.menu.title;
+    $("gm-resume").textContent = S.menu.resume;
+    $("gm-finish").textContent = S.menu.finish;
+    $("gm-credits").textContent = S.menu.credits;
+    $("gm-language").textContent = S.menu.language;
+    $("gm-restart").textContent = S.menu.restart;
     buildCredits();
+    showCredits($("finale").classList.contains("credits"));
+    if (state) { renderBar(); renderEuro(true); renderTrucks(); }
+  }
+
+  function setup() {
+    setLang(pickLang());
+    $("bg").src = S.background;
+    stage.style.width = S.width + "px";
+    stage.style.height = S.height + "px";
+    $("cables").style.setProperty("--dc", S.dc.color);
+    $("euro-coin").innerHTML = ICONS.coin;
 
     var svg = $("hotspots");
     svg.setAttribute("viewBox", "0 0 " + S.width + " " + S.height);
@@ -125,10 +190,10 @@
     S.labels.forEach(function (l) {
       var el = document.createElement("div");
       el.className = "panel map-label";
+      el.dataset.id = l.id;
       el.style.left = l.x + "px";
       el.style.top = l.y + "px";
       el.innerHTML = (ICONS[l.icon] || "") + "<span></span>";
-      el.querySelector("span").textContent = l.text;
       $("labels-layer").appendChild(el);
     });
 
@@ -141,7 +206,6 @@
       thumb.appendChild(buildingGraphic(b));
       var name = document.createElement("span");
       name.className = "name";
-      name.textContent = b.name;
       var count = document.createElement("span");
       count.className = "count";
       btn.appendChild(thumb);
@@ -154,7 +218,6 @@
     var close = document.createElement("button");
     close.className = "menu-close";
     close.textContent = "×";
-    close.title = "Menü schließen";
     close.addEventListener("click", closeMenu);
     document.querySelector(".menu-title").appendChild(close);
 
@@ -175,7 +238,16 @@
     $("finish-btn").addEventListener("click", function () { if (canInteract()) showFinale(); });
     $("finale-replay").addEventListener("click", reset);
     $("finale-resume").addEventListener("click", closeFinale);
-    $("finale-credits").addEventListener("click", function () { showCredits(!$("finale").classList.contains("credits")); });
+    $("finale-credits").addEventListener("click", function () {
+      if ($("finale").classList.contains("credits")) creditsBack(); else showCredits(true);
+    });
+    $("menu-btn").addEventListener("click", openGameMenu);
+    $("gm-resume").addEventListener("click", closeGameMenu);
+    $("gm-finish").addEventListener("click", function () { closeGameMenu(); showFinale(); });
+    $("gm-credits").addEventListener("click", function () { closeGameMenu(); showFinale(); showCredits(true); state.creditsFromMenu = true; });
+    $("gm-language").addEventListener("click", switchLang);
+    $("gm-restart").addEventListener("click", reset);
+    $("game-menu").addEventListener("click", function (e) { if (e.target === this) closeGameMenu(); });
     $("dialog-backdrop").addEventListener("click", function (e) {
       if (e.target === this && !loadingTimer) dismissDialog();
     });
@@ -184,11 +256,13 @@
     window.addEventListener("resize", fit);
     setInterval(packetTick, 150);
     fit();
+    applyTexts();
     reset();
   }
 
   function buildCredits() {
     var box = $("credits");
+    box.innerHTML = "";
     S.credits.people.forEach(function (p) {
       var row = document.createElement("div");
       row.className = "credit";
@@ -226,7 +300,7 @@
     var qr = document.createElement("figure");
     qr.className = "credit-qr";
     var qimg = new Image();
-    qimg.alt = "QR-Code zum Spiel online";
+    qimg.alt = S.ui.qrAlt;
     qimg.onerror = function () { qr.remove(); };
     qimg.src = S.credits.qr;
     var cap = document.createElement("figcaption");
@@ -251,11 +325,13 @@
       inst: [],     // gebaute Exemplare { key, type, tile, nr, done }
       count: {},    // Typ -> Anzahl gebaut
       selected: null, trucks: 0, dc: false, hub: null, busy: false,
-      packets: S.packets.enabled, dismissTo: null
+      packets: S.packets.enabled, dismissTo: null, endOffered: false, creditsFromMenu: false
     };
     document.body.classList.remove("started", "building");
     $("build-btn").hidden = true;
     $("finish-btn").hidden = true;
+    $("menu-btn").hidden = true;
+    closeGameMenu();
     closeMenu();
     closeDialog();
     $("finale").hidden = true;
@@ -278,19 +354,20 @@
     state.started = true;
     document.body.classList.add("started");
     $("build-btn").hidden = false;
+    $("menu-btn").hidden = false;
     renderBin();
   }
 
   function canInteract() {
     return state.started && !state.busy && $("dialog-backdrop").hidden && $("finale").hidden &&
-      !$("build-menu").classList.contains("open");
+      $("game-menu").hidden && !$("build-menu").classList.contains("open");
   }
 
   /* ---------- Balken und Euro ---------- */
   function renderBar() {
     var u = Math.round(state.used);
     $("solar-fill").style.width = u + "%";
-    $("solar-value").textContent = u + " %";
+    $("solar-value").textContent = S.ui.percent.replace("{n}", u);
     var lvl = u < 35 ? "low" : u < 65 ? "mid" : "high";
     $("solar").dataset.level = lvl;
   }
@@ -301,7 +378,9 @@
     return Math.round(E.energyKWh * (base * E.feedInCt + extra * E.localCt) / 10000 / 1000) * 1000;
   }
 
-  function euroText(v) { return v.toLocaleString("de-DE") + " €"; }
+  function euroText(v) {
+    return v.toLocaleString(S.locale, { style: "currency", currency: "EUR", minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  }
 
   // Zähler läuft in Stufen auf den neuen Wert
   function renderEuro(instant) {
@@ -422,12 +501,26 @@
     var to = state.dismissTo;
     closeDialog();
     if (to) openDialog(to);
+    else if (!state.endOffered && allDone()) {
+      state.endOffered = true;
+      openDialog("ende");
+    }
+  }
+
+  // Nichts mehr zu tun: alles auf Maximum gebaut, alle Aktionen erledigt, volle Flotte, Gleichstromnetz steht
+  function allDone() {
+    if (!state.dc || state.trucks < S.fleet.max) return false;
+    var built = S.buildings.every(function (b) { return (state.count[b.id] || 0) >= (b.max || 1); });
+    return built && state.inst.every(function (x) {
+      return (findBuilding(x.type).actions || []).every(function (a) { return x.done[a.id]; });
+    });
   }
 
   /* ---------- Aktionen aus Pop-up-Knöpfen ---------- */
   function runAction(name) {
     if (name === "fleet") growFleet();
     else if (name === "dc") connectDc();
+    else if (name === "finish") showFinale();
     else console.warn("Unbekannte Aktion:", name);
   }
 
@@ -519,16 +612,21 @@
 
   /* ---------- Abschluss ---------- */
   // „Weiterspielen“ oder Esc im Abschluss: zurück ins Spiel, der Spielstand bleibt
+  // Zurück aus den Credits: kamen sie aus dem Spielmenü, zurück ins Spiel, sonst zum Abschluss
+  function creditsBack() {
+    if (state.creditsFromMenu) closeFinale(); else showCredits(false);
+  }
+
   function closeFinale() {
+    state.creditsFromMenu = false;
     $("finale").hidden = true;
     showCredits(false);
     $("build-btn").hidden = false;
+    $("menu-btn").hidden = false;
     $("finish-btn").hidden = !state.dc;
   }
 
-  function showFinale() {
-    closeDialog();
-    closeMenu();
+  function renderFinaleLines() {
     var box = $("finale-lines");
     box.innerHTML = "";
     S.finale.lines.forEach(function (l) {
@@ -536,11 +634,31 @@
       div.textContent = fill(l);
       box.appendChild(div);
     });
+  }
+
+  function showFinale() {
+    closeDialog();
+    closeMenu();
+    closeGameMenu();
+    renderFinaleLines();
     showCredits(false);
+    state.creditsFromMenu = false;
     $("build-btn").hidden = true;
     $("finish-btn").hidden = true;
+    $("menu-btn").hidden = true;
     $("finale").hidden = false;
   }
+
+  /* ---------- Spielmenü ---------- */
+  // Nicht während Ladebalken, Gleichstrom-Animation oder Abschluss
+  function openGameMenu() {
+    if (!state.started || state.busy || loadingTimer || !$("finale").hidden) return;
+    closeDialog();
+    closeMenu();
+    $("game-menu").hidden = false;
+  }
+
+  function closeGameMenu() { $("game-menu").hidden = true; }
 
   function showCredits(on) {
     $("finale").classList.toggle("credits", on);
@@ -677,8 +795,8 @@
     setMenuOpen(false);
     var free = S.tiles.length - Object.keys(state.placed).length;
     banner.textContent = free
-      ? "Baue: " + findBuilding(id).name + ". Klicke ein Feld (Esc = abbrechen)"
-      : "Keine freien Felder mehr (Esc)";
+      ? S.ui.buildBanner.replace("{name}", findBuilding(id).name)
+      : S.ui.noTiles;
   }
 
   function placeBuilding(i) {
@@ -735,7 +853,7 @@
     // Speicher kommt nach voller Flotte: direkt danach das Gleichstromnetz anbieten
     var ready = b.id === S.dc.requires && dcReady();
     var name = b.name + ((b.max || 1) > 1 ? " " + nr : "");
-    showBox("info", name, b.comment, [ready ? { label: "Weiter", next: "dc-angebot" } : { label: "Weiter", close: true }]);
+    showBox("info", name, b.comment, [ready ? { label: S.ui.next, next: "dc-angebot" } : { label: S.ui.next, close: true }]);
     if (ready) state.dismissTo = "dc-angebot"; // auch Esc/Hintergrund führen zum Angebot
   }
 
@@ -758,7 +876,7 @@
       var locked = a.needsDc && !state.dc;
       return { label: a.label, disabled: locked, run: function () { doAction(inst, a); } };
     });
-    buttons.push({ label: "Schließen", close: true });
+    buttons.push({ label: S.ui.close, close: true });
     var name = b.name + ((b.max || 1) > 1 ? " " + inst.nr : "");
     showBox("info", name, text || (open.length ? S.buildingAsk : S.buildingDone), buttons, true);
   }
@@ -778,9 +896,11 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (k === "escape") {
       if (!$("dialog-backdrop").hidden) { if (!loadingTimer) dismissDialog(); }
-      else if (!$("finale").hidden && $("finale").classList.contains("credits")) showCredits(false);
+      else if (!$("finale").hidden && $("finale").classList.contains("credits")) creditsBack();
       else if (!$("finale").hidden) closeFinale();
-      else closeMenu();
+      else if (!$("game-menu").hidden) closeGameMenu();
+      else if ($("build-menu").classList.contains("open") || state.selected) closeMenu();
+      else openGameMenu();
     } else if (k === "r") {
       reset();
     } else if (k === "m") {
