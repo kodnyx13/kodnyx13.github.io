@@ -55,7 +55,7 @@ window.STORY_EN = {
     },
     "ladepark-voll": {
       title: "E-truck charging hub",
-      text: "Your fleet: {trucks} e-trucks. All of them charge with your solar power.",
+      text: "Your fleet: {trucks} e-trucks. {evSolar} % of their power comes from your park, the rest from the grid at night.",
       buttons: [{ label: "OK" }]
     },
     "dc-angebot": {
@@ -70,7 +70,12 @@ window.STORY_EN = {
     },
     "dc-fertig": {
       title: "DC grid connected",
-      text: "Fewer conversion losses.",
+      text: "Fewer conversion losses: {lossBefore} → {loss} MWh per year. Solar, storage and trucks now share DC without a detour.",
+      buttons: [{ label: "Next" }]
+    },
+    "dc-fertig-mehr": {
+      title: "DC grid connected",
+      text: "Conversion losses: {lossBefore} → {loss} MWh per year. A lot of power still crosses between the DC and the AC side, so there is now one more converter in the way. The more storage, the sooner DC pays off.",
       buttons: [{ label: "Next" }]
     },
     "ende": {
@@ -90,7 +95,7 @@ window.STORY_EN = {
       comment: "The industrial building uses solar power on site.",
       actions: [
         { label: "Move production to midday", done: "Production processes now run at midday, when the sun shines." },
-        { label: "Motors on DC", done: "Pumps, fans and compressors now run directly on DC." }
+        { label: "Motors on DC", done: "Pumps, fans and compressors now run directly on DC. Conversion losses: {loss} MWh per year." }
       ] },
     { name: "E-truck charging hub",
       comment: "DC charging activated." }

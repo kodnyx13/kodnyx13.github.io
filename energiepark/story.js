@@ -17,13 +17,32 @@ window.STORY = {
   mission: "Mission: Baue einen Energiepark",
   startButton: "START",
 
-  // Balken oben links: Anteil genutzter Solarstrom in Prozent (0–100). Er wächst mit jedem Schritt.
-  bar: { label: "Genutzter Solarstrom", start: 5 },
+  // Balken oben links: Anteil genutzter Solarstrom in Prozent, also alles, was nicht abgeregelt wird
+  // (vor Ort verbraucht, gespeichert oder eingespeist). Gerechnet von engine.js, siehe "model".
+  // levels: unter low rot, unter mid gelb, sonst grün.
+  bar: { label: "Genutzter Solarstrom", levels: { low: 55, mid: 80 } },
 
-  // Euro-Leiste: Erlös pro Jahr, aus dem Balken abgeleitet (Story-Werte, keine Wirtschaftlichkeitsrechnung).
-  // Startanteil wird eingespeist (feedInCt), alles darüber vor Ort verkauft (localCt). Werte aus dem
-  // White Paper „Einspeisen oder verkaufen“: Einspeisung 2025 im Mittel 4,5 ct/kWh, vor Ort 15–25 ct/kWh.
-  euro: { label: "Erlös pro Jahr", energyKWh: 8000000, feedInCt: 4.5, localCt: 20 },
+  // Euro-Leiste: Erlös aus Solarstrom pro Jahr, gerechnet von engine.js (Preise unter model.prices).
+  euro: { label: "Erlös pro Jahr" },
+
+  // Rechenmodell: das des White Papers „Einspeisen oder verkaufen“ (engine.js, Sonne pv-2025.js).
+  // Jeder Bauschritt rechnet das Jahr 2025 stündlich neu; Balken und Erlös kommen aus dieser Rechnung.
+  model: {
+    kwp: 8000, derate: 0.86,          // PV 8 MWp, Systemverluste wie im White Paper
+    gridKw: 1400, chargerKw: 4000,    // Netzanschluss 1,4 MW (Mittelspannung), Ladeleistung 4 MW
+    dow0: 2,                          // 1.1.2025 war ein Mittwoch (0 = Montag)
+    // Speicher: 3 Stück mit je einer Erweiterung = 16 MWh und 4,5 MW wie im White Paper
+    battery: { kWh: 4000, kW: 1500, extendKWh: 4000 / 3 },
+    // Gewerbehalle: 1 GWh im Jahr (3 Hallen = 3 GWh wie im White Paper), Werktagsblock 7 bis 17 Uhr.
+    // noonFrom/noonTo: „Produktion in die Mittagszeit“ legt den Block auf 9 bis 16 Uhr, gleiche Energie
+    // (nicht im White Paper, Erweiterung fürs Spiel). dcShare: Anteil der Halle, der mit
+    // „Antriebe auf Gleichstrom“ direkt am Gleichstromnetz hängt (Annahme fürs Spiel).
+    hall: { kWh: 1000000, from: 7, to: 16, noonFrom: 9, noonTo: 15, dcShare: 0.5 },
+    // E-Lkw: 1,2 kWh/km × 100.000 km im Jahr (White Paper), 20 Lkw = 2,4 GWh
+    truckKWh: 120000,
+    // ct/kWh netto: Einspeisung = Marktwert Solar 2025, vor Ort Gewerbe 15 und Ladestrom 25 (White Paper)
+    prices: { feedInCt: 4.5, hallCt: 15, chargeCt: 25 }
+  },
 
   // Schilder auf der Karte (x, y = linke obere Ecke). Sie stehen nur auf dem Startbild und verschwinden mit START;
   // danach führt der Klick auf PV-Feld und Umspannwerk zu denselben Pop-ups.
@@ -43,9 +62,10 @@ window.STORY = {
   // Pop-ups. type: "info" (Standard) oder "error".
   // buttons: { label, next: "<dialog-id>" } oder { label, close: true }
   //          oder { label, action: "fleet" | "dc" | "finish" } (Flotte +5, Gleichstrom verbinden, Mission abschließen)
-  // {trucks}, {used}, {usedStart}, {euro}, {euroStart} im Text werden durch die aktuellen Werte ersetzt
+  // {trucks}, {used}, {usedStart}, {euro}, {euroStart}, {loss}, {lossBefore}, {evSolar} im Text werden durch die
+  // aktuellen Werte aus engine.js ersetzt (README, „Story ändern“)
   // loading: Millisekunden Ladebalken, danach automatisch weiter zu "next"
-  // effect: { used: +Prozentpunkte, flash: true } wird beim Öffnen ausgeführt
+  // effect: { flash: true } lässt beim Öffnen den Balken blinken
   dialogs: {
     "netz": {
       title: "Netzanschluss",
@@ -92,7 +112,7 @@ window.STORY = {
     },
     "ladepark-voll": {
       title: "E-Lkw-Ladepark",
-      text: "Deine Flotte: {trucks} E-Lkw. Alle laden mit deinem Solarstrom.",
+      text: "Deine Flotte: {trucks} E-Lkw. {evSolar} % ihres Stroms kommen aus deinem Park, der Rest nachts aus dem Netz.",
       buttons: [{ label: "OK", close: true }]
     },
     "dc-angebot": {
@@ -107,7 +127,13 @@ window.STORY = {
     },
     "dc-fertig": {
       title: "Gleichstromnetz verbunden",
-      text: "Weniger Umwandlungsverluste.",
+      // Zahlen aus engine.js. Das Spiel zeigt "dc-fertig", wenn die Verluste sinken, sonst "dc-fertig-mehr".
+      text: "Weniger Umwandlungsverluste: {lossBefore} → {loss} MWh pro Jahr. Solarstrom, Speicher und Lkw tauschen jetzt Gleichstrom ohne Umweg.",
+      buttons: [{ label: "Weiter", close: true }]
+    },
+    "dc-fertig-mehr": {
+      title: "Gleichstromnetz verbunden",
+      text: "Umwandlungsverluste: {lossBefore} → {loss} MWh pro Jahr. Noch fließt viel Strom zwischen Gleichstrom- und Wechselstromseite, dafür ist jetzt ein Umrichter mehr im Weg. Je mehr Speicher, desto eher lohnt sich Gleichstrom.",
       buttons: [{ label: "Weiter", close: true }]
     },
     // Kommt einmal von selbst, wenn nichts mehr zu tun ist (alles gebaut, alle Aktionen erledigt, Gleichstromnetz steht)
@@ -129,26 +155,27 @@ window.STORY = {
 
   // Baumenü. image: PNG aus tools/prepare_buildings.py; fehlt die Datei, erscheint ein Platzhalter in "color".
   // width: Anzeigebreite in Bildpixeln (290 = eine Raute). dx/dy: Feinjustierung.
-  // max: wie oft baubar. effects: Prozentpunkte für den Balken, je Exemplar (1., 2., 3.), damit er nicht zu früh voll ist.
-  // actions: Knöpfe beim Klick auf das gebaute Gebäude, je Exemplar einmal. effect: Prozentpunkte.
+  // max: wie oft baubar. actions: Knöpfe beim Klick auf das gebaute Gebäude, je Exemplar einmal.
+  //   Die ids "extend", "shift" und "dcload" übersetzt modelInput() in game.js ins Rechenmodell (Speicher größer,
+  //   Produktion mittags, Antriebe am Gleichstromnetz). Balken und Erlös rechnet engine.js.
   //   needsDc: geht erst mit Gleichstromnetz (bis dahin halb durchsichtig); dcArm: hängt das Gebäude ans Gleichstromnetz.
   buildings: [
     { id: "batteriespeicher", name: "Batteriespeicher", image: "assets/buildings/batteriespeicher.png", color: "#8fa3b8",
-      width: 290, max: 3, effects: [15, 6, 3],
+      width: 290, max: 3,
       comment: "Speicher nimmt Mittagsstrom auf und gibt ihn später ab.",
       actions: [
-        { id: "extend", label: "Speicher erweitern", effect: 2, done: "Speicher erweitert. Mehr Mittagsstrom passt rein." }
+        { id: "extend", label: "Speicher erweitern", done: "Speicher erweitert. Mehr Mittagsstrom passt rein." }
       ] },
     { id: "gewerbehalle", name: "Gewerbehalle", image: "assets/buildings/gewerbehalle.png", color: "#c0573a",
-      width: 290, max: 3, effects: [10, 4, 2],
+      width: 290, max: 3,
       comment: "Gewerbehalle verbraucht Solarstrom vor Ort.",
       actions: [
-        { id: "shift", label: "Produktion in die Mittagszeit", effect: 2, done: "Produktionsprozesse laufen jetzt mittags, wenn die Sonne scheint." },
-        { id: "dcload", label: "Antriebe auf Gleichstrom", effect: 1, needsDc: true, dcArm: true,
-          done: "Pumpen, Lüfter und Kompressoren laufen jetzt direkt mit Gleichstrom." }
+        { id: "shift", label: "Produktion in die Mittagszeit", done: "Produktionsprozesse laufen jetzt mittags, wenn die Sonne scheint." },
+        { id: "dcload", label: "Antriebe auf Gleichstrom", needsDc: true, dcArm: true,
+          done: "Pumpen, Lüfter und Kompressoren laufen jetzt direkt mit Gleichstrom. Umwandlungsverluste: {loss} MWh pro Jahr." }
       ] },
     { id: "ladepark", name: "E-Lkw-Ladepark", image: "assets/buildings/ladepark.png", color: "#3fb0a0",
-      width: 380, max: 1, effects: [10], open: "ladepark",
+      width: 380, max: 1, open: "ladepark",
       comment: "DC-Laden aktiviert." }
   ],
   buildingAsk: "Was soll hier passieren?",
@@ -182,13 +209,13 @@ window.STORY = {
   // Kabel: jedes gebaute Gebäude bekommt ein graues Kabel zum Umspannwerk (Punkt am Boden davor)
   cables: { substation: [1500, 488], pv: [835, 470] },
 
-  // Flotte im Ladepark: Start beim Bau, +step pro Klick bis max. Jede Stufe wirkt mit "effect" auf den Balken.
-  fleet: { building: "ladepark", start: 5, step: 5, max: 20, effect: { used: 2 }, label: "E-Lkw" },
+  // Flotte im Ladepark: Start beim Bau, +step pro Klick bis max. Ladeenergie je Lkw unter model.truckKWh.
+  fleet: { building: "ladepark", start: 5, step: 5, max: 20, label: "E-Lkw" },
 
   // Gleichstromnetz: kommt bei voller Flotte, braucht einen Speicher. Verbindet PV, alle Speicher und den Ladepark
   // als Stern über einen DC-Knoten. Speicher, die danach gebaut werden, hängen gleich am Gleichstrom.
-  dc: { requires: "batteriespeicher", connects: ["batteriespeicher", "ladepark"], effect: { used: 6 },
-        color: "#ffb300" },
+  // Ab dem Verbinden rechnet engine.js die Gleichstromvariante des White Papers.
+  dc: { requires: "batteriespeicher", connects: ["batteriespeicher", "ladepark"], color: "#ffb300" },
 
   // Abschluss: Spielmenü, Taste M oder Knopf „Mission abschließen“ (erscheint nach dem Gleichstromnetz).
   // {usedStart}, {used}, {euroStart}, {euro}, {trucks} werden ersetzt.

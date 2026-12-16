@@ -320,7 +320,7 @@
     euroTimers.forEach(clearTimeout);
     euroTimers = [];
     state = {
-      started: false, used: S.bar.start, shownEuro: euroFor(S.bar.start),
+      started: false, used: 0, shownEuro: 0, result: null, lossBeforeDc: null,
       placed: {},   // Feld-Nr. -> Gebäude-Exemplar (oder "dc-hub")
       inst: [],     // gebaute Exemplare { key, type, tile, nr, done }
       count: {},    // Typ -> Anzahl gebaut
@@ -344,8 +344,7 @@
     document.querySelectorAll("#hotspots .building-hit").forEach(function (e) { e.remove(); });
     document.querySelectorAll("#hotspots .tile").forEach(function (p) { p.classList.add("free"); });
     renderMenu();
-    renderBar();
-    renderEuro(true);
+    recalc(true);
     renderTrucks();
     renderBin();
   }
@@ -368,15 +367,53 @@
     var u = Math.round(state.used);
     $("solar-fill").style.width = u + "%";
     $("solar-value").textContent = S.ui.percent.replace("{n}", u);
-    var lvl = u < 35 ? "low" : u < 65 ? "mid" : "high";
+    var L = S.bar.levels;
+    var lvl = u < L.low ? "low" : u < L.mid ? "mid" : "high";
     $("solar").dataset.level = lvl;
   }
 
-  // Erlös pro Jahr: Startanteil zum Einspeisepreis, alles darüber zum Preis vor Ort
-  function euroFor(used) {
-    var E = S.euro, base = Math.min(used, S.bar.start), extra = Math.max(0, used - S.bar.start);
-    return Math.round(E.energyKWh * (base * E.feedInCt + extra * E.localCt) / 10000 / 1000) * 1000;
+  /* ---------- Rechenmodell (engine.js) ---------- */
+  // Spielstand → Eingaben des White-Paper-Modells. Werte unter S.model in story.js.
+  function modelInput() {
+    var M = S.model, bessKWh = 0, bessKw = 0;
+    instancesOf("batteriespeicher").forEach(function (x) {
+      bessKWh += M.battery.kWh + (x.done.extend ? M.battery.extendKWh : 0);
+      bessKw += M.battery.kW;
+    });
+    var halls = instancesOf("gewerbehalle").map(function (x) {
+      var noon = !!x.done.shift;
+      return { kWh: M.hall.kWh, from: noon ? M.hall.noonFrom : M.hall.from, to: noon ? M.hall.noonTo : M.hall.to,
+               dcShare: state.dc && x.done.dcload ? M.hall.dcShare : 0 };
+    });
+    return { gti: window.PV_GTI, kwp: M.kwp, derate: M.derate, gridKw: M.gridKw, chargerKw: M.chargerKw,
+             dow0: M.dow0, bessKWh: bessKWh, bessKw: bessKw, evKWh: state.trucks * M.truckKWh,
+             dc: !!state.dc, halls: halls, prices: M.prices };
   }
+
+  // Ein Jahr rechnen (rund 0,1 s); gleiche Zustände kommen aus dem Speicher
+  var modelCache = {};
+  function compute(input) {
+    var key = JSON.stringify(Object.assign({}, input, { gti: null }));
+    if (!modelCache[key]) modelCache[key] = window.PARK.run(input);
+    return modelCache[key];
+  }
+  function startResult() {
+    var saved = { inst: state.inst, trucks: state.trucks, dc: state.dc };
+    state.inst = []; state.trucks = 0; state.dc = false;
+    var r = compute(modelInput());
+    state.inst = saved.inst; state.trucks = saved.trucks; state.dc = saved.dc;
+    return r;
+  }
+
+  // Neu rechnen und Balken und Erlös setzen
+  function recalc(instant) {
+    state.result = compute(modelInput());
+    state.used = state.result.usedPct;
+    renderBar();
+    renderEuro(instant);
+  }
+
+  function euroFor(r) { return Math.round(r.euro / 1000) * 1000; }
 
   function euroText(v) {
     return v.toLocaleString(S.locale, { style: "currency", currency: "EUR", minimumFractionDigits: 0, maximumFractionDigits: 0 });
@@ -384,7 +421,7 @@
 
   // Zähler läuft in Stufen auf den neuen Wert
   function renderEuro(instant) {
-    var target = euroFor(state.used), from = state.shownEuro;
+    var target = euroFor(state.result), from = state.shownEuro;
     var el = $("euro-text");
     var show = function (v) { el.textContent = euroText(v); };
     if (instant || target === from) { state.shownEuro = target; show(target); return; }
@@ -412,20 +449,19 @@
   }
 
   function applyEffect(e) {
-    if (!e) return;
-    if (typeof e.used === "number") {
-      state.used = Math.max(0, Math.min(100, state.used + e.used));
-      renderBar();
-      renderEuro();
-    }
-    if (e.flash) restartAnim($("solar"), "flash");
+    if (e && e.flash) restartAnim($("solar"), "flash");
   }
 
-  // {trucks}, {used}, {usedStart}, {euro}, {euroStart} in Texten ersetzen
+  function mwhText(kwh) { return Math.round(kwh / 1000).toLocaleString(S.locale); }
+
+  // {trucks}, {used}, {usedStart}, {euro}, {euroStart}, {loss}, {lossBefore}, {evSolar} in Texten ersetzen
   function fill(text) {
+    var r = state.result, r0 = startResult();
     var v = {
-      trucks: state.trucks, used: Math.round(state.used), usedStart: S.bar.start,
-      euro: euroText(euroFor(state.used)), euroStart: euroText(euroFor(S.bar.start))
+      trucks: state.trucks, used: Math.round(r.usedPct), usedStart: Math.round(r0.usedPct),
+      euro: euroText(euroFor(r)), euroStart: euroText(euroFor(r0)),
+      loss: mwhText(r.lossKWh), lossBefore: state.lossBeforeDc == null ? "–" : mwhText(state.lossBeforeDc),
+      evSolar: r.evKWh > 0 ? Math.round(100 * r.solarToEv / r.evKWh) : 0
     };
     return (text || "").replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; });
   }
@@ -527,7 +563,7 @@
   function growFleet() {
     state.trucks = Math.min(S.fleet.max, state.trucks + S.fleet.step);
     renderTrucks(true);
-    applyEffect(S.fleet.effect);
+    recalc();
     var lp = instancesOf(S.fleet.building)[0];
     if (lp) glow(lp);
     if (state.trucks < S.fleet.max) openDialog("ladepark");
@@ -562,6 +598,7 @@
   function connectDc() {
     if (!dcReady()) { closeDialog(); return; }
     closeDialog();
+    state.lossBeforeDc = state.result.lossKWh;
     state.dc = true;
     state.busy = true;
 
@@ -584,12 +621,15 @@
     later(function () {
       sparkle(S.cables.pv);
       members.forEach(function (m) { glow(m); });
-      applyEffect(S.dc.effect);
+      recalc();
+      restartAnim($("solar"), "flash");
     }, 900);
     later(function () {
       state.busy = false;
       $("finish-btn").hidden = false;
-      openDialog("dc-fertig");
+      // verglichen wird, was im Text steht (ganze MWh), damit nie „594 → 594 weniger“ erscheint
+      var fewer = Math.round(state.result.lossKWh / 1000) < Math.round(state.lossBeforeDc / 1000);
+      openDialog(fewer ? "dc-fertig" : "dc-fertig-mehr");
     }, 3300);
   }
 
@@ -849,7 +889,7 @@
     }
 
     closeMenu();
-    applyEffect({ used: (b.effects || [])[nr - 1] || 0 });
+    recalc();
     // Speicher kommt nach voller Flotte: direkt danach das Gleichstromnetz anbieten
     var ready = b.id === S.dc.requires && dcReady();
     var name = b.name + ((b.max || 1) > 1 ? " " + nr : "");
@@ -886,7 +926,7 @@
     inst.done[a.id] = true;
     if (a.dcArm) attachDc(inst);
     glow(inst);
-    applyEffect({ used: a.effect || 0 });
+    recalc();
     showBuildingDialog(inst, a.done);
   }
 
