@@ -52,8 +52,9 @@ Apex-A-Records zeigen auf die GitHub-Pages-IPs (185.199.108–111.153).
   `whitepaper/` im Repo anlegen, sonst leitet GitHub Pages auf `/whitepaper/` um.
 - `imprint.html`, `datenschutz.html` — Rechtstexte, eigenes Nav zurück zu `index.html`
 - `assets/` — Bilder der Relaunch-Seite (Partner-Logos, Referenz-Logos, Favicons)
-- `app/` — Demo `dc_diagnostic_demo.html` plus Hersteller-Logos. Die alte
-  Smarter-E-Demo (`smartere-demo.html`) wurde im Dezember 2026 gelöscht.
+- `robots.txt`, `sitemap.xml` — neue indexierbare Seiten in die Sitemap
+  eintragen; Seiten mit `noindex` gehören nicht hinein.
+- Der Ordner `app/` (alte Demos) wurde im Dezember 2026 gelöscht.
 - Die Altstände (alter Einspar-Rechner, `index_old.html`, `test.html`, Decks
   usw.) wurden im August 2026 gelöscht; alles liegt in der Git-Historie.
 
