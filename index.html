@@ -828,7 +828,9 @@
       // Einwilligungstext genau so, wie er angezeigt wurde, in der angezeigten Sprache
       var consentText = form.querySelector('.nl-consent ' + (document.body.classList.contains('lang-en') ? '.en' : '.de')).textContent.replace(/\s+/g, ' ').trim();
       var body = {
-        fields: [{ objectTypeId: '0-1', name: 'email', value: email.value.trim() }]
+        // hs_language entscheidet, in welchem Verteiler (DE/EN) der Kontakt landet. Das Feld muss im HubSpot-Formular stehen.
+        fields: [{ objectTypeId: '0-1', name: 'email', value: email.value.trim() },
+          { objectTypeId: '0-1', name: 'hs_language', value: document.body.classList.contains('lang-en') ? 'en' : 'de' }]
           .concat(document.getElementById('nlFirst').value.trim() ? [{ objectTypeId: '0-1', name: 'firstname', value: document.getElementById('nlFirst').value.trim() }] : []),
         context: { pageUri: location.origin + location.pathname, pageName: 'kodnyx.com Startseite' }, // erscheint in HubSpot als Name der Konversion
         legalConsentOptions: { consent: {
