@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charging electric trucks at the depot: cost, grid, funding | Kodnyx</title>
+  <meta name="description" content="When does an electric truck pay off, what does a charging depot cost, and is the grid connection enough? Worked through for a German haulier with four trucks." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://kodnyx.com/en/guides/electric-truck-depot-charging" />
+  <link rel="alternate" hreflang="de" href="https://kodnyx.com/ratgeber/e-lkw-depot-laden" />
+  <link rel="alternate" hreflang="en" href="https://kodnyx.com/en/guides/electric-truck-depot-charging" />
+  <link rel="alternate" hreflang="x-default" href="https://kodnyx.com/ratgeber/e-lkw-depot-laden" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:site_name" content="Kodnyx" />
+  <meta property="og:url" content="https://kodnyx.com/en/guides/electric-truck-depot-charging" />
+  <meta property="og:title" content="Charging electric trucks at the depot: when it pays off and whether the grid connection is enough" />
+  <meta property="og:description" content="When does an electric truck pay off, what does a charging depot cost, and is the grid connection enough? Worked through for a German haulier with four trucks." />
+  <meta property="og:image" content="https://kodnyx.com/assets/explorer/depot-cockpit-en.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="611" />
+  <meta property="og:image:alt" content="DC Explorer with the example depot in Meitingen: grid connection 100 kW, battery 800 kWh, PV 350 kWp, three 75 kW chargers, one 150 kW charger and four trucks. Result: feasible." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://kodnyx.com/en/guides/electric-truck-depot-charging#article",
+  "mainEntityOfPage": "https://kodnyx.com/en/guides/electric-truck-depot-charging",
+  "headline": "Charging electric trucks at the depot: when it pays off and whether the grid connection is enough",
+  "description": "When does an electric truck pay off, what does a charging depot cost, and is the grid connection enough? Worked through for a German haulier with four trucks.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "image": "https://kodnyx.com/assets/explorer/depot-cockpit-en.jpg",
+  "author": {
+    "@type": "Person",
+    "@id": "https://kodnyx.com/#kristoffer-moeller",
+    "name": "Kristoffer Möller",
+    "honorificPrefix": "Dr.",
+    "jobTitle": "Co-Founder",
+    "url": "https://www.linkedin.com/in/kristoffer-moeller/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://kodnyx.com/#organization",
+    "name": "Kodnyx",
+    "url": "https://kodnyx.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://kodnyx.com/assets/apple-touch-icon.png"
+    }
+  }
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/assets/favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2" />
+<style>
+  :root {
+    --teal: #0E4C52; --teal-deep: #0A3A3F; --teal-light: #5FB7B0;
+    --paper: #FFFFFF; --mist: #F4F6F5; --ink: #0D1F22; --ink-mid: #3A5C60;
+    --line: rgba(14,76,82,.14);
+    --font: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    --nav-h: 66px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 20px); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; font-family: var(--font); color: var(--ink); background: var(--paper);
+    font-size: 15.5px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
+  p { margin: 0; text-wrap: pretty; }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── nav ──────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: var(--teal);
+  }
+  .nav-inner {
+    max-width: 980px; margin: 0 auto; padding: 0 24px;
+    height: var(--nav-h);
+    display: flex; align-items: center; gap: 26px;
+  }
+  .nav-logo img { height: 30px; display: block; }
+  .nav-links { display: flex; gap: 24px; margin-left: auto; align-items: center; }
+  .nav-links a {
+    color: #DCEBE9; text-decoration: none; font-size: 14.5px; font-weight: 500;
+  }
+  .nav-links a:hover { color: #fff; }
+  .lang-btn {
+    background: none; border: none; color: #DCEBE9;
+    font: 600 13px var(--font); letter-spacing: .06em;
+    padding: 5px 4px; cursor: pointer;
+  }
+  .lang-btn:hover { color: #fff; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 700;
+    font-size: 15px; padding: 12px 22px; border-radius: 6px;
+    border: none; cursor: pointer;
+  }
+  .btn-light { background: var(--paper); color: var(--teal); }
+  .btn-light:hover { background: #E8F1F0; }
+  .btn-ghost {
+    background: none; color: #fff; border: 1px solid rgba(255,255,255,.45);
+    font-weight: 600;
+  }
+  .btn-ghost:hover { border-color: #fff; }
+  .nav-cta { padding: 9px 16px; font-size: 14px; }
+  .nav-links a { white-space: nowrap; }
+
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .menu-btn {
+    display: none; background: none; border: 1px solid rgba(255,255,255,.45);
+    border-radius: 6px; width: 42px; height: 38px; cursor: pointer; padding: 0;
+    align-items: center; justify-content: center;
+  }
+  .menu-btn span, .menu-btn span::before, .menu-btn span::after {
+    display: block; width: 18px; height: 2px; background: #fff; position: relative; content: "";
+  }
+  .menu-btn span::before { position: absolute; top: -6px; }
+  .menu-btn span::after { position: absolute; top: 6px; }
+  @media (max-width: 960px) {
+    .menu-btn { display: inline-flex; }
+    .nav-links {
+      display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0; margin: 0;
+      background: var(--teal); border-top: 1px solid rgba(255,255,255,.12);
+      padding: 6px 0 14px; box-shadow: 0 14px 30px rgba(0,0,0,.18);
+    }
+    nav.open .nav-links { display: flex; }
+    .nav-links a { padding: 12px 24px; font-size: 16px; }
+    .nav-right { margin-left: auto; }
+  }
+  @media (max-width: 420px) {
+    .nav-inner { gap: 10px; padding: 0 16px; }
+    .nav-right { gap: 8px; }
+    .nav-cta { padding: 8px 12px; font-size: 13.5px; }
+    .nav-logo img { height: 26px; }
+  }
+  .lang-btn { display: inline-flex; align-items: center; height: 38px; line-height: 1; padding: 0 4px; text-decoration: none; }
+
+  /* ── hero ─────────────────────────────────────── */
+  .hero { background: var(--teal); color: #fff; padding: calc(var(--nav-h) + 64px) 0 64px; text-align: center; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8ACDC7; }
+  .hero h1 { font-size: clamp(28px, 4.2vw, 46px); font-weight: 800; letter-spacing: -0.02em; margin: 14px auto 22px; max-width: 860px; }
+  .byline { font-size: 15px; color: #C9DEDC; }
+  .byline a { color: #fff; }
+
+  /* ── Artikel ──────────────────────────────────── */
+  .art { max-width: 808px; padding-top: 52px; padding-bottom: 76px; }
+  .art p + p { margin-top: 14px; }
+  .art a { color: var(--teal); font-weight: 600; }
+  .art section { margin-top: 52px; }
+  .art h2 { font-size: clamp(23px, 3.2vw, 32px); font-weight: 800; letter-spacing: -0.015em; color: var(--teal); margin-bottom: 16px; }
+  .brief { background: var(--mist); border-radius: 12px; padding: 26px 30px; }
+  .art .brief h2 { font-size: 20px; margin-bottom: 14px; }
+  .brief ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .toc { margin-top: 32px; }
+  .toc h2 { font-size: 16px; margin-bottom: 10px; letter-spacing: 0; }
+  .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .example { margin-top: 32px; }
+  .tbl { width: 100%; border-collapse: collapse; margin: 24px 0 10px; font-variant-numeric: tabular-nums; }
+  .tbl caption { text-align: left; font-weight: 700; padding-bottom: 10px; }
+  .tbl th, .tbl td { text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .tbl thead th { font-size: 13.5px; color: var(--ink-mid); font-weight: 600; }
+  .tbl tbody th { font-weight: 600; }
+  .tbl td, .tbl thead th + th { text-align: right; padding-left: 14px; padding-right: 0; }
+  .tbl td { white-space: nowrap; }
+  .tbl .sum th, .tbl .sum td { font-weight: 800; color: var(--teal); }
+  .tbl.words td, .tbl.words thead th + th { text-align: left; white-space: normal; }
+  .tbl.words tbody th { width: 24%; }
+  .note { font-size: 13.5px; color: var(--ink-mid); }
+  .art .note + p { margin-top: 24px; }
+  .shot { margin: 28px 0 0; }
+  .shot a { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 18px 44px rgba(14,76,82,.10); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { margin-top: 12px; font-size: 13.5px; color: var(--ink-mid); }
+  .contact { background: var(--teal); color: #fff; border-radius: 12px; padding: 32px 34px 34px; }
+  .art .contact h2 { color: #fff; font-size: 26px; }
+  .contact p { color: #E3EFEE; }
+  .art .contact .btn { color: var(--teal); font-weight: 700; margin-top: 22px; }
+  .basis { margin-top: 32px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  footer { background: var(--teal-deep); color: #9FB9B7; padding: 30px 0; font-size: 13.5px; }
+  .foot-inner { max-width: 980px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; }
+  footer a { color: #C9DEDC; text-decoration: none; }
+  footer a:hover { color: #fff; }
+  .foot-spacer { flex: 1; }
+  :focus-visible { outline: 2px solid var(--teal-light); outline-offset: 2px; }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    .hero { padding: calc(var(--nav-h) + 40px) 0 44px; }
+    .art { padding-top: 32px; padding-bottom: 56px; }
+    .art section { margin-top: 44px; }
+    .brief, .contact { padding: 22px 20px 24px; }
+    .tbl { font-size: 14px; }
+    .tbl td, .tbl thead th + th { padding-left: 10px; white-space: normal; }
+    .tbl tbody th, .tbl.words td { overflow-wrap: break-word; hyphens: auto; }
+  }
+
+  /* cookie banner */
+  #cookie-banner {
+    display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
+    background: var(--teal-deep); color: #C9DEDC;
+    padding: 14px 24px; border-top: 1px solid rgba(255,255,255,.1);
+  }
+  #cookie-banner.show { display: block; }
+  .cookie-inner {
+    max-width: 1060px; margin: 0 auto;
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .cookie-inner p { font-size: 13px; line-height: 1.5; flex: 1; min-width: 260px; }
+  .cookie-inner a { color: #fff; text-decoration: underline; }
+  .cookie-btns { display: flex; gap: 10px; }
+  .cookie-accept {
+    background: var(--paper); color: var(--teal);
+    border: none; border-radius: 6px; padding: 9px 18px;
+    font: 700 13px var(--font); cursor: pointer;
+  }
+  .cookie-accept:hover { background: #E8F1F0; }
+  .cookie-decline {
+    background: none; color: #C9DEDC;
+    border: 1px solid rgba(255,255,255,.4); border-radius: 6px; padding: 9px 18px;
+    font: 600 13px var(--font); cursor: pointer;
+  }
+  .cookie-decline:hover { color: #fff; border-color: #fff; }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="/?lang=en" class="nav-logo" aria-label="Kodnyx home page"><img src="/kodnyx_white_teal.png" alt="Kodnyx" /></a>
+    <div class="nav-links" id="navLinks">
+      <a href="/?lang=en#wege">How it works</a>
+      <a href="/?lang=en#industrie">Industry</a>
+      <a href="/?lang=en#refs">References</a>
+      <a href="/?lang=en#about">About</a>
+      <a href="/en/guides/electric-truck-depot-charging" aria-current="page">Guide</a>
+      <a href="/whitepaper">White paper</a>
+    </div>
+    <div class="nav-right">
+      <a class="lang-btn" href="/ratgeber/e-lkw-depot-laden" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a>
+      <a class="btn btn-ghost nav-cta" href="https://outlook.office.com/bookwithme/user/9130846c184547bda8a00d228ad83d8a%40kodnyx.com?anonymous&amp;ep=bwmEmailSignature" target="_blank" rel="noopener">Book a demo</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Guide</p>
+    <h1>Charging electric trucks at the depot: when it pays off and whether the grid connection is enough</h1>
+    <p class="byline">By <a href="https://www.linkedin.com/in/kristoffer-moeller/" target="_blank" rel="noopener">Dr. Kristoffer Möller</a>, Kodnyx. Last updated: <time datetime="2026-12-28">28&nbsp;December&nbsp;2026</time></p>
+  </div>
+</header>
+
+<article class="wrap art">
+<div class="brief">
+<h2>The key points</h2>
+<ul>
+<li>An electric truck charged at its own depot costs around €0.34 per kilometre, a diesel truck around €0.82. That covers energy, toll and the charging depot, but not the installation of the battery and the chargers, and not the higher purchase price of the trucks.</li>
+<li>In our example with four trucks and a good 300 km a day, the switch has paid for itself after 7 to 10 years, even without funding. Here too, the installation of the battery and the chargers comes on top.</li>
+<li>A small grid connection does not have to be an obstacle, because a battery can support it.</li>
+<li>The first step is to ask the grid operator how much power is possible, and by when.</li>
+</ul>
+</div>
+
+<div class="toc">
+<h2 id="toc">Contents</h2>
+<ul aria-labelledby="toc">
+<li><a href="#payback">When does an electric truck pay off?</a></li>
+<li><a href="#on-the-road">Charge at the depot or on the road?</a></li>
+<li><a href="#grid-connection">Is the grid connection enough for electric trucks?</a></li>
+<li><a href="#cost">What does a charging depot for four trucks cost?</a></li>
+<li><a href="#winter">Are the trucks fully charged in winter too?</a></li>
+<li><a href="#funding">Is there funding for the charging depot in 2027?</a></li>
+<li><a href="#more-trucks">What if more trucks follow later?</a></li>
+</ul>
+</div>
+
+<p class="example"><b>Our example:</b> A haulier in Meitingen near Augsburg, Germany, wants to switch three articulated trucks and one delivery truck to electric. They drive 300 to 340 km a day and stand in the yard at night. The haulier is made up, but the calculation uses real weather data and grid fees. All figures are for Germany.</p>
+
+<section id="payback">
+<h2>When does an electric truck pay off?</h2>
+<p>An electric truck costs more than twice as much to buy as a diesel truck, in this example €265,000 instead of €120,000. In return it is much cheaper to run, because electricity costs less than diesel and electric trucks <a href="https://www.gesetze-im-internet.de/bfstrmg/__1.html" target="_blank" rel="noopener">pay no toll in Germany until 30 June 2031</a>. Per kilometre it costs around half as much or less, and the more a truck drives, the sooner the higher purchase price is recovered.</p>
+<table class="tbl per-km">
+<caption>Cost per kilometre, excluding VAT</caption>
+<thead><tr><th scope="col"><span class="sr-only">Truck</span></th><th scope="col">Energy</th><th scope="col">Toll</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Diesel</th><td>€0.54</td><td>€0.28</td><td>€0.82</td></tr>
+<tr><th scope="row">Electric, charged on the road</th><td>€0.42</td><td>€0.00</td><td>€0.42</td></tr>
+<tr><th scope="row">Electric, charged at the depot, depot included</th><td>€0.34</td><td>€0.00</td><td>€0.34</td></tr>
+</tbody>
+</table>
+<p class="note">Based on 30 litres of diesel per 100 km at €1.78 per litre (August 2026) plus AdBlue, 1.1 kWh of electricity per km, and toll on 80% of the distance. The installation of the battery and the chargers is not included.</p>
+<p>For the haulier as a whole, the question is when the savings have caught up with the higher costs at the start. There are two ways to build the depot, because the battery, solar panels and chargers can be connected with alternating current (AC) or direct current (DC).</p>
+<table class="tbl">
+<caption>Four electric trucks with a charging depot instead of four new diesel trucks, rounded</caption>
+<thead><tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col">Depot with AC</th><th scope="col">Depot with DC</th></tr></thead>
+<tbody>
+<tr><th scope="row">Extra price of the four trucks</th><td>€580,000</td><td>€580,000</td></tr>
+<tr><th scope="row">Charging depot</th><td>€680,000</td><td>€710,000</td></tr>
+<tr class="sum"><th scope="row">Extra cost at the start</th><td>€1,260,000</td><td>€1,290,000</td></tr>
+<tr><th scope="row">Saving in the first year</th><td>€260,000</td><td>€260,000</td></tr>
+<tr><th scope="row">Extra price of new trucks, every five years</th><td>€500,000</td><td>€500,000</td></tr>
+<tr class="sum"><th scope="row">Ahead for good</th><td>after a good 10 years</td><td>after a good 7 years</td></tr>
+</tbody>
+</table>
+<p class="note">The installation of the battery and the chargers comes on top and lengthens the payback time. The saving includes the German GHG quota (THG-Quote), a yearly payment for avoided emissions of around €11,000 per electric truck. The extra price of new trucks already takes the sale of the old ones into account.</p>
+<p>After around five years, the money spent at the start has almost been recovered. But then the haulier needs new trucks, and the electric ones again cost €500,000 more. With DC it has saved that too after a good two more years, which is how the seven years come about. The calculation already takes into account that electric trucks will pay part of the toll from mid-2031.</p>
+<p>With AC, the haulier is also ahead once before the tenth year. But in the tenth year it needs not only the next trucks but also a new battery, which lasts around twelve years with DC. That is why it only stays ahead for good after a good ten years, and DC is the better choice in this example.</p>
+</section>
+<section id="on-the-road">
+<h2>Charge at the depot or on the road?</h2>
+<p>Trucks that return to their own yard in the evening can charge there for less. At a public truck charging park, a kilowatt-hour costs <a href="https://www.verkehrsrundschau.de/nachrichten/transport-logistik/elektro-lkw-milence-eroeffnet-ladepark-und-senkt-ladepreise-3956588" target="_blank" rel="noopener">for example €0.379</a> from January 2027 (article in German), while at the haulier's depot it is around €0.31. That already includes the charging depot, except for the installation of the battery and the chargers.</p>
+<p>For all four trucks together this adds up to around €25,000 a year. In addition, the trucks charge at night while they are parked anyway, and no driver has to look for a free charger on the way.</p>
+</section>
+<section id="grid-connection">
+<h2>Is the grid connection enough for electric trucks?</h2>
+<p>It is 6 pm and the last truck rolls into the yard. Four electric trucks are now at the depot, and the first one leaves again at half past five. By then, all of them have to be charged. But the grid connection was only sized for the warehouse and the office. Is that enough?</p>
+<p>On its own, it is not. The connection delivers 100 kW, and when the trucks charge, the site needs twice as much at its peak. The obvious way is a larger connection with its own transformer station. The station costs roughly €100,000, plus groundworks, cables and a fee to the grid operator. Above all, the haulier has to wait until the grid operator can deliver the power.</p>
+<p>So it decides on a battery. The battery charges slowly while the trucks are on the road, with electricity from the roof and from the grid, and releases it quickly in the evening. With 800 kilowatt-hours it covers a good half of what the four trucks charge in a day. The grid connection and the solar panels supply the rest.</p>
+<figure class="shot"><a href="/assets/explorer/depot-cockpit-en.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="/assets/explorer/depot-cockpit-en.webp" /><img src="/assets/explorer/depot-cockpit-en.jpg" width="1600" height="611" loading="lazy" alt="DC Explorer with the example depot in Meitingen: grid connection 100 kW, battery 800 kWh, PV 350 kWp, three 75 kW chargers, one 150 kW charger and four trucks. Result: feasible." /></picture><span class="sr-only">Open image in full size (new tab)</span></a><figcaption>The example depot in the DC Explorer: four trucks, four chargers, a battery and solar panels on the existing connection.</figcaption></figure>
+</section>
+<section id="cost">
+<h2>What does a charging depot for four trucks cost?</h2>
+<p>The haulier's depot costs around €700,000. This does not include the trucks, and the installation of the battery and the chargers comes on top. What that costs depends on the yard and only becomes clear in the quote.</p>
+<table class="tbl">
+<caption>Estimated cost of the charging depot, excluding trucks and VAT</caption>
+<thead><tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col">Cost, rounded</th></tr></thead>
+<tbody>
+<tr><th scope="row">Battery</th><td>€220,000</td></tr>
+<tr><th scope="row">Solar panels, installed</th><td>€190,000</td></tr>
+<tr><th scope="row">Four chargers</th><td>€170,000</td></tr>
+<tr><th scope="row">Cables, planning and control system</th><td>€100,000</td></tr>
+<tr class="sum"><th scope="row">Total</th><td>€680,000</td></tr>
+</tbody>
+</table>
+<p>This total applies to a depot with AC. With DC, a central converter is added for around €30,000.</p>
+<p>The chargers can be small because three of the trucks are parked all night, so 75 kW each is enough. Only the delivery truck comes back at midday for 45 minutes, and it gets a charger with 150 kW.</p>
+</section>
+<section id="winter">
+<h2>Are the trucks fully charged in winter too?</h2>
+<p>Yes, if the battery is large enough. We calculated the darkest week in 21 years, when the solar panels deliver almost nothing, and even then every truck left the yard in the morning with enough charge. In that week the battery is still large enough if the trucks use 10% more electricity in the cold.</p>
+</section>
+<section id="funding">
+<h2>Is there funding for the charging depot in 2027?</h2>
+<p>No programme is open at the moment, but more are expected. The German federal government <a href="https://www.ptj.de/foerdermoeglichkeiten/nicht-oeffentliche-ladeinfrastruktur-fuer-schwere-nutzfahrzeuge" target="_blank" rel="noopener">plans further calls for 2027</a>, and Bavaria <a href="https://www.bayern-innovativ.de/leistungen/mobilitaet/kompetenzstelle-elektromobilitaet/foerderprogramm-ladeinfrastruktur-fuer-elektrofahrzeuge-in-bayern-2026-2029/" target="_blank" rel="noopener">expects two calls per year</a> (both pages in German). Dates and amounts have not been set yet. The two programmes of 2026 that would have been an option for the haulier show what they could look like.</p>
+<table class="tbl words">
+<caption>Funding for charging depots in 2026</caption>
+<thead><tr><th scope="col"><span class="sr-only">Condition</span></th><th scope="col"><a href="https://www.ptj.de/foerdermoeglichkeiten/nicht-oeffentliche-ladeinfrastruktur-fuer-schwere-nutzfahrzeuge-kmu" target="_blank" rel="noopener">Federal, for small and medium-sized companies</a></th><th scope="col"><a href="https://www.bayern-innovativ.de/leistungen/mobilitaet/kompetenzstelle-elektromobilitaet/2-foerderaufruf-ladeinfrastruktur-fuer-elektrofahrzeuge-in-bayern-2026-2029/" target="_blank" rel="noopener">Bavaria</a></th></tr></thead>
+<tbody>
+<tr><th scope="row">Grant</th><td>€500 per kW of charging power</td><td>40% of the cost, 50% for small and medium-sized companies</td></tr>
+<tr><th scope="row">Limit</th><td>€300,000 in three years, together with other small state aid (de minimis), otherwise no more than 40 to 50% of the cost</td><td>€10,000 per charging point below 250 kW and €75,000 for the grid connection with a battery</td></tr>
+<tr class="sum"><th scope="row">For our example</th><td>up to €187,500</td><td>up to €40,000, with a new grid connection up to €115,000</td></tr>
+<tr><th scope="row">Applications</th><td>only on 5 June, then the money was gone</td><td>14 September to 16 October</td></tr>
+</tbody>
+</table>
+<p class="note">Only fast charging points were funded, from 50 kW in the federal programme. There, batteries counted if the chargers technically need them, while planning did not count. The two grants could not be combined. Larger companies had a separate federal call with a selection process.</p>
+<p>The federal money for small and medium-sized companies was gone on the first day. So anyone who wants to be part of it in 2027 should have the depot planned beforehand. That includes the request to the grid operator, because anyone who needed more power had to submit it before applying. Nothing may be ordered until the funding is approved.</p>
+</section>
+<section id="more-trucks">
+<h2>What if more trucks follow later?</h2>
+<p>A charging depot does not have to be large enough for the whole fleet on the first day. Chargers, battery and solar panels can be added step by step as more trucks arrive. For two more articulated trucks with 300 km a day, the haulier has two options.</p>
+<table class="tbl">
+<caption>From four to six electric trucks</caption>
+<thead><tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col">With more grid power</th><th scope="col">With a larger battery</th></tr></thead>
+<tbody>
+<tr><th scope="row">Grid connection</th><td>125 instead of 100&nbsp;kW</td><td>100&nbsp;kW</td></tr>
+<tr><th scope="row">Battery</th><td>800&nbsp;kWh</td><td>1,800 instead of 800&nbsp;kWh</td></tr>
+<tr><th scope="row">New chargers</th><td>2 with 75&nbsp;kW</td><td>2 with 75&nbsp;kW</td></tr>
+<tr class="sum"><th scope="row">Additional cost</th><td>around €70,000</td><td>around €350,000</td></tr>
+</tbody>
+</table>
+<p class="note">Without the trucks, installation and any construction work on the grid connection, at the prices in the cost table above. The grid operator's fee for 25 kW is calculated at €49 per kW.</p>
+<p>So with just 25 kW more from the grid operator, the battery can stay as it is for now. That is why it is worth asking for this reserve when the depot is built, even if four trucks do not need it yet.</p>
+<p>A battery loses capacity over the years, so with six trucks it will become too small at some point. There should be space in the yard for a second one. It is also best to lay empty cable ducts for the next chargers from the start, so that the yard is only dug up once.</p>
+</section>
+
+<section class="contact" id="contact">
+<h2>What would this look like in your yard?</h2>
+<p>Tell us how many trucks you want to switch, how many kilometres they drive a day and how large your grid connection is. We will turn that into a first calculation for your site, and once it becomes a real project, we will put you in touch with one of our partners.</p>
+<a class="btn btn-light mail-link" href="/?lang=en#about" data-u="kristoffer" data-d="kodnyx.com" data-s="Charging electric trucks at the depot: enquiry" data-b="Number of trucks: &#10;Kilometres per day: &#10;Grid connection in kW: &#10;Location (postcode): &#10;">Write an email</a>
+</section>
+
+<p class="note basis">Kodnyx develops the DC Explorer, software for planning charging depots. This example was calculated with it, over 15 years and with the grid fees of 2026. The prices for electricity, trucks and the depot are estimates.</p>
+</article>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span>© 2026 Kodnyx</span>
+    <a href="/imprint.html">Imprint</a>
+    <a href="/datenschutz.html">Privacy</a>
+    <span class="foot-spacer"></span>
+    <a href="https://www.linkedin.com/company/kodnyx/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+<div id="cookie-banner" role="dialog" aria-label="Cookie notice">
+  <div class="cookie-inner">
+    <p>We use Google Analytics to understand how visitors use this site. <a href="/datenschutz.html">Privacy</a></p>
+    <div class="cookie-btns">
+      <button class="cookie-accept" id="cookie-accept" type="button">Accept</button>
+      <button class="cookie-decline" id="cookie-decline" type="button">Decline</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // Menü auf schmalen Bildschirmen
+    var nav = document.getElementById('nav');
+    var menuBtn = document.getElementById('menuBtn');
+    function setMenu(open) {
+      nav.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+    });
+
+    // E-Mail-Adresse nie im Klartext im Quelltext; Betreff und Angaben sind vorausgefüllt
+    document.querySelectorAll('a.mail-link').forEach(function (a) {
+      a.href = 'mailto:' + a.getAttribute('data-u') + '@' + a.getAttribute('data-d')
+        + '?subject=' + encodeURIComponent(a.getAttribute('data-s'))
+        + '&body=' + encodeURIComponent(a.getAttribute('data-b').replace(/\n/g, '\r\n'));
+    });
+
+    var banner = document.getElementById('cookie-banner');
+    function loadGA() {
+      var sc = document.createElement('script');
+      sc.async = true;
+      sc.src = 'https://www.googletagmanager.com/gtag/js?id=G-WJ4861VRQT';
+      document.head.appendChild(sc);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-WJ4861VRQT', { anonymize_ip: true });
+    }
+    var consent = null;
+    try { consent = localStorage.getItem('cookie-consent'); } catch (e) {}
+    if (consent === 'accepted') {
+      loadGA();
+    } else if (!consent) {
+      banner.classList.add('show');
+    }
+    function setConsent(value) {
+      try { localStorage.setItem('cookie-consent', value); } catch (e) {}
+      banner.classList.remove('show');
+      if (value === 'accepted') loadGA();
+    }
+    document.getElementById('cookie-accept').addEventListener('click', function () { setConsent('accepted'); });
+    document.getElementById('cookie-decline').addEventListener('click', function () { setConsent('declined'); });
+  })();
+</script>
+</body>
+</html>

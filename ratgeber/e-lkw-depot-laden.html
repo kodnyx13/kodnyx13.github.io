@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Lkw im Depot laden: Kosten, Netzanschluss, Förderung | Kodnyx</title>
+  <meta name="description" content="Ab wann lohnt sich ein E-Lkw, was kostet ein Ladedepot und reicht der Netzanschluss? Durchgerechnet am Beispiel einer Spedition mit vier Lkw." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://kodnyx.com/ratgeber/e-lkw-depot-laden" />
+  <link rel="alternate" hreflang="de" href="https://kodnyx.com/ratgeber/e-lkw-depot-laden" />
+  <link rel="alternate" hreflang="en" href="https://kodnyx.com/en/guides/electric-truck-depot-charging" />
+  <link rel="alternate" hreflang="x-default" href="https://kodnyx.com/ratgeber/e-lkw-depot-laden" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:site_name" content="Kodnyx" />
+  <meta property="og:url" content="https://kodnyx.com/ratgeber/e-lkw-depot-laden" />
+  <meta property="og:title" content="E-Lkw im Depot laden: Wann es sich lohnt und ob der Netzanschluss reicht" />
+  <meta property="og:description" content="Ab wann lohnt sich ein E-Lkw, was kostet ein Ladedepot und reicht der Netzanschluss? Durchgerechnet am Beispiel einer Spedition mit vier Lkw." />
+  <meta property="og:image" content="https://kodnyx.com/assets/explorer/depot-cockpit-de.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="609" />
+  <meta property="og:image:alt" content="DC Explorer mit dem Beispieldepot in Meitingen: Netzanschluss 100 kW, Batterie 800 kWh, PV 350 kWp, drei Ladesäulen mit 75 kW, eine mit 150 kW und vier Lkw. Ergebnis: Machbar." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://kodnyx.com/ratgeber/e-lkw-depot-laden#article",
+  "mainEntityOfPage": "https://kodnyx.com/ratgeber/e-lkw-depot-laden",
+  "headline": "E-Lkw im Depot laden: Wann es sich lohnt und ob der Netzanschluss reicht",
+  "description": "Ab wann lohnt sich ein E-Lkw, was kostet ein Ladedepot und reicht der Netzanschluss? Durchgerechnet am Beispiel einer Spedition mit vier Lkw.",
+  "inLanguage": "de",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "image": "https://kodnyx.com/assets/explorer/depot-cockpit-de.jpg",
+  "author": {
+    "@type": "Person",
+    "@id": "https://kodnyx.com/#kristoffer-moeller",
+    "name": "Kristoffer Möller",
+    "honorificPrefix": "Dr.",
+    "jobTitle": "Co-Founder",
+    "url": "https://www.linkedin.com/in/kristoffer-moeller/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://kodnyx.com/#organization",
+    "name": "Kodnyx",
+    "url": "https://kodnyx.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://kodnyx.com/assets/apple-touch-icon.png"
+    }
+  }
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/assets/favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2" />
+<style>
+  :root {
+    --teal: #0E4C52; --teal-deep: #0A3A3F; --teal-light: #5FB7B0;
+    --paper: #FFFFFF; --mist: #F4F6F5; --ink: #0D1F22; --ink-mid: #3A5C60;
+    --line: rgba(14,76,82,.14);
+    --font: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    --nav-h: 66px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 20px); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; font-family: var(--font); color: var(--ink); background: var(--paper);
+    font-size: 15.5px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
+  p { margin: 0; text-wrap: pretty; }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  .nobr { white-space: nowrap; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── nav ──────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: var(--teal);
+  }
+  .nav-inner {
+    max-width: 980px; margin: 0 auto; padding: 0 24px;
+    height: var(--nav-h);
+    display: flex; align-items: center; gap: 26px;
+  }
+  .nav-logo img { height: 30px; display: block; }
+  .nav-links { display: flex; gap: 24px; margin-left: auto; align-items: center; }
+  .nav-links a {
+    color: #DCEBE9; text-decoration: none; font-size: 14.5px; font-weight: 500;
+  }
+  .nav-links a:hover { color: #fff; }
+  .lang-btn {
+    background: none; border: none; color: #DCEBE9;
+    font: 600 13px var(--font); letter-spacing: .06em;
+    padding: 5px 4px; cursor: pointer;
+  }
+  .lang-btn:hover { color: #fff; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 700;
+    font-size: 15px; padding: 12px 22px; border-radius: 6px;
+    border: none; cursor: pointer;
+  }
+  .btn-light { background: var(--paper); color: var(--teal); }
+  .btn-light:hover { background: #E8F1F0; }
+  .btn-ghost {
+    background: none; color: #fff; border: 1px solid rgba(255,255,255,.45);
+    font-weight: 600;
+  }
+  .btn-ghost:hover { border-color: #fff; }
+  .nav-cta { padding: 9px 16px; font-size: 14px; }
+  .nav-links a { white-space: nowrap; }
+
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .menu-btn {
+    display: none; background: none; border: 1px solid rgba(255,255,255,.45);
+    border-radius: 6px; width: 42px; height: 38px; cursor: pointer; padding: 0;
+    align-items: center; justify-content: center;
+  }
+  .menu-btn span, .menu-btn span::before, .menu-btn span::after {
+    display: block; width: 18px; height: 2px; background: #fff; position: relative; content: "";
+  }
+  .menu-btn span::before { position: absolute; top: -6px; }
+  .menu-btn span::after { position: absolute; top: 6px; }
+  @media (max-width: 960px) {
+    .menu-btn { display: inline-flex; }
+    .nav-links {
+      display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0; margin: 0;
+      background: var(--teal); border-top: 1px solid rgba(255,255,255,.12);
+      padding: 6px 0 14px; box-shadow: 0 14px 30px rgba(0,0,0,.18);
+    }
+    nav.open .nav-links { display: flex; }
+    .nav-links a { padding: 12px 24px; font-size: 16px; }
+    .nav-right { margin-left: auto; }
+  }
+  @media (max-width: 420px) {
+    .nav-inner { gap: 10px; padding: 0 16px; }
+    .nav-right { gap: 8px; }
+    .nav-cta { padding: 8px 12px; font-size: 13.5px; }
+    .nav-logo img { height: 26px; }
+  }
+  .lang-btn { display: inline-flex; align-items: center; height: 38px; line-height: 1; padding: 0 4px; text-decoration: none; }
+
+  /* ── hero ─────────────────────────────────────── */
+  .hero { background: var(--teal); color: #fff; padding: calc(var(--nav-h) + 64px) 0 64px; text-align: center; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8ACDC7; }
+  .hero h1 { font-size: clamp(28px, 4.2vw, 46px); font-weight: 800; letter-spacing: -0.02em; margin: 14px auto 22px; max-width: 860px; }
+  .byline { font-size: 15px; color: #C9DEDC; }
+  .byline a { color: #fff; }
+
+  /* ── Artikel ──────────────────────────────────── */
+  .art { max-width: 808px; padding-top: 52px; padding-bottom: 76px; }
+  .art p + p { margin-top: 14px; }
+  .art a { color: var(--teal); font-weight: 600; }
+  .art section { margin-top: 52px; }
+  .art h2 { font-size: clamp(23px, 3.2vw, 32px); font-weight: 800; letter-spacing: -0.015em; color: var(--teal); margin-bottom: 16px; }
+  .brief { background: var(--mist); border-radius: 12px; padding: 26px 30px; }
+  .art .brief h2 { font-size: 20px; margin-bottom: 14px; }
+  .brief ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .toc { margin-top: 32px; }
+  .toc h2 { font-size: 16px; margin-bottom: 10px; letter-spacing: 0; }
+  .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .example { margin-top: 32px; }
+  .tbl { width: 100%; border-collapse: collapse; margin: 24px 0 10px; font-variant-numeric: tabular-nums; }
+  .tbl caption { text-align: left; font-weight: 700; padding-bottom: 10px; }
+  .tbl th, .tbl td { text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .tbl thead th { font-size: 13.5px; color: var(--ink-mid); font-weight: 600; }
+  .tbl tbody th { font-weight: 600; }
+  .tbl td, .tbl thead th + th { text-align: right; padding-left: 14px; padding-right: 0; }
+  .tbl td { white-space: nowrap; }
+  .tbl .sum th, .tbl .sum td { font-weight: 800; color: var(--teal); }
+  .tbl.words td, .tbl.words thead th + th { text-align: left; white-space: normal; }
+  .tbl.words tbody th { width: 24%; }
+  .note { font-size: 13.5px; color: var(--ink-mid); }
+  .art .note + p { margin-top: 24px; }
+  .shot { margin: 28px 0 0; }
+  .shot a { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 18px 44px rgba(14,76,82,.10); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { margin-top: 12px; font-size: 13.5px; color: var(--ink-mid); }
+  .contact { background: var(--teal); color: #fff; border-radius: 12px; padding: 32px 34px 34px; }
+  .art .contact h2 { color: #fff; font-size: 26px; }
+  .contact p { color: #E3EFEE; }
+  .art .contact .btn { color: var(--teal); font-weight: 700; margin-top: 22px; }
+  .basis { margin-top: 32px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  footer { background: var(--teal-deep); color: #9FB9B7; padding: 30px 0; font-size: 13.5px; }
+  .foot-inner { max-width: 980px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; }
+  footer a { color: #C9DEDC; text-decoration: none; }
+  footer a:hover { color: #fff; }
+  .foot-spacer { flex: 1; }
+  :focus-visible { outline: 2px solid var(--teal-light); outline-offset: 2px; }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    .hero { padding: calc(var(--nav-h) + 40px) 0 44px; }
+    .art { padding-top: 32px; padding-bottom: 56px; }
+    .art section { margin-top: 44px; }
+    .brief, .contact { padding: 22px 20px 24px; }
+    .tbl { font-size: 14px; }
+    .tbl td, .tbl thead th + th { padding-left: 10px; white-space: normal; }
+    .tbl tbody th, .tbl.words td { overflow-wrap: break-word; hyphens: auto; }
+  }
+
+  /* cookie banner */
+  #cookie-banner {
+    display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
+    background: var(--teal-deep); color: #C9DEDC;
+    padding: 14px 24px; border-top: 1px solid rgba(255,255,255,.1);
+  }
+  #cookie-banner.show { display: block; }
+  .cookie-inner {
+    max-width: 1060px; margin: 0 auto;
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .cookie-inner p { font-size: 13px; line-height: 1.5; flex: 1; min-width: 260px; }
+  .cookie-inner a { color: #fff; text-decoration: underline; }
+  .cookie-btns { display: flex; gap: 10px; }
+  .cookie-accept {
+    background: var(--paper); color: var(--teal);
+    border: none; border-radius: 6px; padding: 9px 18px;
+    font: 700 13px var(--font); cursor: pointer;
+  }
+  .cookie-accept:hover { background: #E8F1F0; }
+  .cookie-decline {
+    background: none; color: #C9DEDC;
+    border: 1px solid rgba(255,255,255,.4); border-radius: 6px; padding: 9px 18px;
+    font: 600 13px var(--font); cursor: pointer;
+  }
+  .cookie-decline:hover { color: #fff; border-color: #fff; }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" aria-label="Kodnyx Startseite"><img src="/kodnyx_white_teal.png" alt="Kodnyx" /></a>
+    <div class="nav-links" id="navLinks">
+      <a href="/#wege">So funktioniert's</a>
+      <a href="/#industrie">Industrie</a>
+      <a href="/#refs">Referenzen</a>
+      <a href="/#about">Über uns</a>
+      <a href="/ratgeber/e-lkw-depot-laden" aria-current="page">Ratgeber</a>
+      <a href="/whitepaper">White Paper</a>
+    </div>
+    <div class="nav-right">
+      <a class="lang-btn" href="/en/guides/electric-truck-depot-charging" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="btn btn-ghost nav-cta" href="https://outlook.office.com/bookwithme/user/9130846c184547bda8a00d228ad83d8a%40kodnyx.com?anonymous&amp;ep=bwmEmailSignature" target="_blank" rel="noopener">Demo buchen</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menü"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Ratgeber</p>
+    <h1><span class="nobr">E-Lkw</span> im Depot laden: Wann es sich lohnt und ob der Netzanschluss reicht</h1>
+    <p class="byline">Von <a href="https://www.linkedin.com/in/kristoffer-moeller/" target="_blank" rel="noopener">Dr. Kristoffer Möller</a>, Kodnyx. Stand: <time datetime="2026-12-28">28.&nbsp;Dezember&nbsp;2026</time></p>
+  </div>
+</header>
+
+<article class="wrap art">
+<div class="brief">
+<h2>Das Wichtigste in Kürze</h2>
+<ul>
+<li>Ein E-Lkw kostet im eigenen Depot geladen rund 0,34&nbsp;€ pro Kilometer, ein Diesel rund 0,82&nbsp;€. Darin stecken Energie, Maut und das Ladedepot, aber nicht der Einbau von Speicher und Ladesäulen und nicht der höhere Kaufpreis der Lkw.</li>
+<li>In unserem Beispiel mit vier Lkw und gut 300 km am Tag ist der Umstieg nach 7 bis 10 Jahren bezahlt, auch ohne Förderung. Der Einbau von Speicher und Ladesäulen kommt auch hier noch dazu.</li>
+<li>Ein kleiner Netzanschluss muss kein Hindernis sein, denn ein Batteriespeicher kann ihn ergänzen.</li>
+<li>Der erste Schritt ist die Frage an den Netzbetreiber, wie viel Leistung möglich ist und bis wann.</li>
+</ul>
+</div>
+
+<div class="toc">
+<h2 id="toc">Inhalt</h2>
+<ul aria-labelledby="toc">
+<li><a href="#lohnt">Ab wann lohnt sich ein E-Lkw?</a></li>
+<li><a href="#unterwegs">Im Depot laden oder unterwegs?</a></li>
+<li><a href="#netzanschluss">Reicht der Netzanschluss für E-Lkw?</a></li>
+<li><a href="#kosten">Was kostet ein Ladedepot für vier Lkw?</a></li>
+<li><a href="#winter">Sind die Lkw auch im Winter voll?</a></li>
+<li><a href="#foerderung">Gibt es 2027 eine Förderung für das Ladedepot?</a></li>
+<li><a href="#mehr">Was, wenn später mehr Lkw kommen?</a></li>
+</ul>
+</div>
+
+<p class="example"><b>Unser Beispiel:</b> Eine Spedition in Meitingen bei Augsburg will drei Sattelzüge und einen Verteiler-Lkw auf Elektro umstellen. Sie fahren 300 bis 340 km am Tag und stehen nachts auf dem Hof. Die Spedition ist ausgedacht, gerechnet ist sie mit echten Wetterdaten und Netzentgelten.</p>
+
+<section id="lohnt">
+<h2>Ab wann lohnt sich ein <span class="nobr">E-Lkw?</span></h2>
+<p>Ein E-Lkw kostet beim Kauf mehr als doppelt so viel wie ein Diesel, im Beispiel 265.000 statt 120.000&nbsp;€. Dafür fährt er deutlich günstiger, denn Strom kostet weniger als Diesel, und E-Lkw zahlen <a href="https://www.gesetze-im-internet.de/bfstrmg/__1.html" target="_blank" rel="noopener">bis zum 30. Juni 2031 keine Maut</a>. Pro Kilometer kostet er rund die Hälfte oder weniger, und je mehr ein Lkw fährt, desto schneller ist der höhere Kaufpreis wieder drin.</p>
+<table class="tbl per-km">
+<caption>Kosten pro Kilometer, ohne Mehrwertsteuer</caption>
+<thead><tr><th scope="col"><span class="sr-only">Antrieb</span></th><th scope="col">Energie</th><th scope="col">Maut</th><th scope="col">Zusammen</th></tr></thead>
+<tbody>
+<tr><th scope="row">Diesel</th><td>0,54&nbsp;€</td><td>0,28&nbsp;€</td><td>0,82&nbsp;€</td></tr>
+<tr><th scope="row">E-Lkw, unterwegs geladen</th><td>0,42&nbsp;€</td><td>0,00&nbsp;€</td><td>0,42&nbsp;€</td></tr>
+<tr><th scope="row">E-Lkw, im Depot geladen, mit Ladedepot</th><td>0,34&nbsp;€</td><td>0,00&nbsp;€</td><td>0,34&nbsp;€</td></tr>
+</tbody>
+</table>
+<p class="note">Gerechnet mit 30 Litern Diesel auf 100 km zu 1,78&nbsp;€ pro Liter (Stand August 2026) samt AdBlue, 1,1 kWh Strom pro km und 80&nbsp;% der Strecke mit Maut. Der Einbau von Speicher und Ladesäulen ist nicht enthalten.</p>
+<p>Für die ganze Spedition kommt es darauf an, wann die Ersparnis die höheren Kosten vom Anfang eingeholt hat. Es gibt dafür zwei Bauarten, denn Speicher, Solaranlage und Ladesäulen lassen sich mit Wechselstrom oder mit Gleichstrom verbinden.</p>
+<table class="tbl">
+<caption>Vier E-Lkw mit Ladedepot statt vier neuer Diesel, gerundet</caption>
+<thead><tr><th scope="col"><span class="sr-only">Posten</span></th><th scope="col">Depot mit Wechselstrom</th><th scope="col">Depot mit Gleichstrom</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mehrpreis für die vier Lkw</th><td>580.000&nbsp;€</td><td>580.000&nbsp;€</td></tr>
+<tr><th scope="row">Ladedepot</th><td>680.000&nbsp;€</td><td>710.000&nbsp;€</td></tr>
+<tr class="sum"><th scope="row">Mehrkosten am Anfang</th><td>1.260.000&nbsp;€</td><td>1.290.000&nbsp;€</td></tr>
+<tr><th scope="row">Ersparnis im ersten Jahr</th><td>260.000&nbsp;€</td><td>260.000&nbsp;€</td></tr>
+<tr><th scope="row">Mehrpreis für neue Lkw, alle fünf Jahre</th><td>500.000&nbsp;€</td><td>500.000&nbsp;€</td></tr>
+<tr class="sum"><th scope="row">Umstieg dauerhaft bezahlt</th><td>nach gut 10 Jahren</td><td>nach gut 7 Jahren</td></tr>
+</tbody>
+</table>
+<p class="note">Der Einbau von Speicher und Ladesäulen kommt noch dazu und verlängert die Zeit. Die Ersparnis enthält die THG-Quote, eine jährliche Prämie für eingesparte Emissionen von rund 11.000&nbsp;€ je E-Lkw. Der Mehrpreis für neue Lkw ist schon um den Verkauf der alten gemindert.</p>
+<p>Nach rund fünf Jahren ist das Geld vom Anfang fast wieder drin. Dann braucht die Spedition aber neue Lkw, und die elektrischen kosten wieder 500.000&nbsp;€ mehr. Mit Gleichstrom hat sie auch das nach gut zwei weiteren Jahren eingespart, und so kommen die gut sieben Jahre zustande. Dass ab Mitte 2031 auch E-Lkw einen Teil der Maut zahlen, ist eingerechnet.</p>
+<p>Mit Wechselstrom ist sie ebenfalls schon vor dem zehnten Jahr einmal im Plus. Im zehnten Jahr braucht sie dort aber neben den nächsten Lkw auch schon einen neuen Speicher, der mit Gleichstrom etwa zwölf Jahre hält. Deshalb bleibt sie erst nach gut zehn Jahren dauerhaft im Plus, und Gleichstrom ist in diesem Beispiel die bessere Wahl.</p>
+</section>
+<section id="unterwegs">
+<h2>Im Depot laden oder unterwegs?</h2>
+<p>Wer abends auf den eigenen Hof zurückkommt, lädt dort günstiger. In einem öffentlichen Ladepark für Lkw kostet die Kilowattstunde ab Januar 2027 <a href="https://www.verkehrsrundschau.de/nachrichten/transport-logistik/elektro-lkw-milence-eroeffnet-ladepark-und-senkt-ladepreise-3956588" target="_blank" rel="noopener">zum Beispiel 0,379&nbsp;€</a>, im Depot der Spedition sind es rund 0,31&nbsp;€. Darin ist das Ladedepot schon enthalten, bis auf den Einbau von Speicher und Ladesäulen.</p>
+<p>Für alle vier Lkw zusammen macht das rund 25.000&nbsp;€ im Jahr aus. Dazu kommt, dass die Lkw nachts laden, während sie ohnehin stehen, und keiner unterwegs eine freie Säule suchen muss.</p>
+</section>
+<section id="netzanschluss">
+<h2>Reicht der Netzanschluss für <span class="nobr">E-Lkw?</span></h2>
+<p>Es ist 18 Uhr, der letzte Lkw rollt auf den Hof. Vier E-Lkw stehen jetzt im Depot, und um halb sechs fährt der erste wieder los. Bis dahin müssen alle voll sein. Der Stromanschluss ist aber nur für die Halle und das Büro ausgelegt. Reicht das?</p>
+<p>Allein reicht er nicht. Der Anschluss liefert 100 kW, und wenn die Lkw laden, braucht der Betrieb in der Spitze doppelt so viel. Der naheliegende Weg ist ein größerer Anschluss mit eigener Trafostation. Die Station kostet grob 100.000&nbsp;€, dazu kommen Tiefbau, Kabel und eine Gebühr an den Netzbetreiber. Vor allem muss die Spedition warten, bis er die Leistung liefern kann.</p>
+<p>Sie entscheidet sich deshalb für einen Batteriespeicher. Er lädt langsam, während die Lkw unterwegs sind, mit Strom vom eigenen Dach und aus dem Netz, und gibt ihn abends schnell wieder ab. Mit 800 Kilowattstunden deckt er gut die Hälfte dessen, was die vier Lkw an einem Tag laden. Den Rest liefern der Netzanschluss und die Solaranlage.</p>
+<figure class="shot"><a href="/assets/explorer/depot-cockpit-de.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="/assets/explorer/depot-cockpit-de.webp" /><img src="/assets/explorer/depot-cockpit-de.jpg" width="1600" height="609" loading="lazy" alt="DC Explorer mit dem Beispieldepot in Meitingen: Netzanschluss 100 kW, Batterie 800 kWh, PV 350 kWp, drei Ladesäulen mit 75 kW, eine mit 150 kW und vier Lkw. Ergebnis: Machbar." /></picture><span class="sr-only">Bild in voller Größe öffnen (neuer Tab)</span></a><figcaption>Das Beispieldepot im DC Explorer: vier Lkw, vier Ladesäulen, Speicher und Solaranlage am vorhandenen Anschluss.</figcaption></figure>
+</section>
+<section id="kosten">
+<h2>Was kostet ein Ladedepot für vier Lkw?</h2>
+<p>Das Depot der Spedition kostet rund 700.000&nbsp;€. Die Lkw sind darin nicht enthalten, und auch der Einbau von Speicher und Ladesäulen kommt noch dazu. Was er kostet, hängt vom Hof ab und zeigt sich erst im Angebot.</p>
+<table class="tbl">
+<caption>Geschätzte Kosten des Ladedepots, ohne Lkw und ohne Mehrwertsteuer</caption>
+<thead><tr><th scope="col"><span class="sr-only">Posten</span></th><th scope="col">Kosten, gerundet</th></tr></thead>
+<tbody>
+<tr><th scope="row">Batteriespeicher</th><td>220.000&nbsp;€</td></tr>
+<tr><th scope="row">Solaranlage, mit Einbau</th><td>190.000&nbsp;€</td></tr>
+<tr><th scope="row">Vier Ladesäulen</th><td>170.000&nbsp;€</td></tr>
+<tr><th scope="row">Kabel, Planung und Steuerung</th><td>100.000&nbsp;€</td></tr>
+<tr class="sum"><th scope="row">Zusammen</th><td>680.000&nbsp;€</td></tr>
+</tbody>
+</table>
+<p>Diese Summe gilt für ein Depot mit Wechselstrom. Mit Gleichstrom kommt ein zentraler Umrichter für rund 30.000&nbsp;€ dazu.</p>
+<p>Die Ladesäulen dürfen klein sein, weil drei der Lkw die ganze Nacht stehen, da reichen je 75 kW. Nur der Verteiler-Lkw kommt mittags für eine Dreiviertelstunde zurück und bekommt eine Säule mit 150 kW.</p>
+</section>
+<section id="winter">
+<h2>Sind die Lkw auch im Winter voll?</h2>
+<p>Ja, wenn der Speicher groß genug ist. Wir haben die dunkelste Woche aus 21 Jahren nachgerechnet, in der die Solaranlage fast nichts liefert, und auch da fuhr jeder Lkw morgens mit genug Strom vom Hof. Der Speicher reicht in dieser Woche auch dann, wenn die Lkw bei Kälte 10&nbsp;% mehr verbrauchen.</p>
+</section>
+<section id="foerderung">
+<h2>Gibt es 2027 eine Förderung für das Ladedepot?</h2>
+<p>Im Moment ist kein Programm offen, es soll aber weitergehen. Der Bund <a href="https://www.ptj.de/foerdermoeglichkeiten/nicht-oeffentliche-ladeinfrastruktur-fuer-schwere-nutzfahrzeuge" target="_blank" rel="noopener">plant für 2027 weitere Aufrufe</a>, und Bayern <a href="https://www.bayern-innovativ.de/leistungen/mobilitaet/kompetenzstelle-elektromobilitaet/foerderprogramm-ladeinfrastruktur-fuer-elektrofahrzeuge-in-bayern-2026-2029/" target="_blank" rel="noopener">geht von zwei Aufrufen pro Jahr aus</a>. Termine und Beträge stehen noch nicht fest. Wie es aussehen könnte, zeigen die beiden Programme von 2026, die für die Spedition in Frage gekommen wären.</p>
+<table class="tbl words">
+<caption>Förderung für Ladedepots im Jahr 2026</caption>
+<thead><tr><th scope="col"><span class="sr-only">Bedingung</span></th><th scope="col"><a href="https://www.ptj.de/foerdermoeglichkeiten/nicht-oeffentliche-ladeinfrastruktur-fuer-schwere-nutzfahrzeuge-kmu" target="_blank" rel="noopener">Bund, für kleine und mittlere Unternehmen</a></th><th scope="col"><a href="https://www.bayern-innovativ.de/leistungen/mobilitaet/kompetenzstelle-elektromobilitaet/2-foerderaufruf-ladeinfrastruktur-fuer-elektrofahrzeuge-in-bayern-2026-2029/" target="_blank" rel="noopener">Bayern</a></th></tr></thead>
+<tbody>
+<tr><th scope="row">Zuschuss</th><td>500&nbsp;€ je kW Ladeleistung</td><td>40&nbsp;% der Kosten, für kleine und mittlere Unternehmen 50&nbsp;%</td></tr>
+<tr><th scope="row">Grenze</th><td>300.000&nbsp;€ in drei Jahren, zusammen mit anderen kleinen Beihilfen (De-minimis), sonst höchstens 40 bis 50&nbsp;% der Kosten</td><td>10.000&nbsp;€ je Ladepunkt unter 250 kW und 75.000&nbsp;€ für den Netzanschluss mit Speicher</td></tr>
+<tr class="sum"><th scope="row">Für unser Beispiel</th><td>bis zu 187.500&nbsp;€</td><td>bis zu 40.000&nbsp;€, mit neuem Netzanschluss bis zu 115.000&nbsp;€</td></tr>
+<tr><th scope="row">Antrag möglich</th><td>nur am 5. Juni, dann war das Geld vergeben</td><td>14. September bis 16. Oktober</td></tr>
+</tbody>
+</table>
+<p class="note">Gefördert wurden nur Schnellladepunkte, beim Bund ab 50 kW. Speicher zählten beim Bund mit, wenn die Ladesäulen sie technisch brauchen, Planung zählte nicht. Beide Zuschüsse zusammen waren nicht möglich. Für größere Unternehmen gab es beim Bund einen eigenen Aufruf mit Auswahlverfahren.</p>
+<p>Das Geld für kleine und mittlere Unternehmen war beim Bund noch am ersten Tag weg. Wer 2027 dabei sein will, plant das Depot also am besten vorher fertig. Auch die Anfrage beim Netzbetreiber gehört dazu, denn wer mehr Leistung brauchte, musste sie schon vor dem Antrag gestellt haben. Bestellt werden darf erst, wenn die Zusage da ist.</p>
+</section>
+<section id="mehr">
+<h2>Was, wenn später mehr Lkw kommen?</h2>
+<p>Ein Ladedepot muss nicht am ersten Tag für die ganze Flotte reichen. Ladesäulen, Speicher und Solaranlage lassen sich nach und nach ergänzen, so wie die Lkw dazukommen. Für zwei weitere Sattelzüge mit 300 km am Tag hat die Spedition zwei Wege.</p>
+<table class="tbl">
+<caption>Von vier auf sechs E-Lkw</caption>
+<thead><tr><th scope="col"><span class="sr-only">Posten</span></th><th scope="col">Mit mehr Netzleistung</th><th scope="col">Mit größerem Speicher</th></tr></thead>
+<tbody>
+<tr><th scope="row">Netzanschluss</th><td>125 statt 100&nbsp;kW</td><td>100&nbsp;kW</td></tr>
+<tr><th scope="row">Batteriespeicher</th><td>800&nbsp;kWh</td><td>1.800 statt 800&nbsp;kWh</td></tr>
+<tr><th scope="row">Neue Ladesäulen</th><td>2 mit 75&nbsp;kW</td><td>2 mit 75&nbsp;kW</td></tr>
+<tr class="sum"><th scope="row">Zusätzliche Kosten</th><td>rund 70.000&nbsp;€</td><td>rund 350.000&nbsp;€</td></tr>
+</tbody>
+</table>
+<p class="note">Ohne die Lkw, den Einbau und mögliche Bauarbeiten am Netzanschluss, zu den Preisen aus der Kostentabelle oben. Die Gebühr des Netzbetreibers für 25 kW ist mit 49&nbsp;€ je kW gerechnet.</p>
+<p>Mit nur 25 kW mehr vom Netzbetreiber kann der Speicher also erst einmal bleiben, wie er ist. Deshalb lohnt es sich, schon beim Bau nach dieser Reserve zu fragen, auch wenn vier Lkw sie noch nicht brauchen.</p>
+<p>Ein Speicher verliert mit den Jahren an Kapazität, und bei sechs Lkw wird er deshalb irgendwann zu klein. Auf dem Hof sollte also Platz für einen zweiten bleiben. Auch leere Kabelrohre für die nächsten Ladesäulen kommen am besten gleich mit in den Boden, dann wird der Hof nur einmal aufgegraben.</p>
+</section>
+
+<section class="contact" id="kontakt">
+<h2>Wie sieht das auf Ihrem Hof aus?</h2>
+<p>Schreiben Sie uns, wie viele Lkw Sie umstellen wollen, wie viele Kilometer sie am Tag fahren und wie groß Ihr Netzanschluss ist. Wir machen daraus eine erste Rechnung für Ihren Standort, und wenn es konkret wird, bringen wir Sie mit einem unserer Partner zusammen.</p>
+<a class="btn btn-light mail-link" href="/#about" data-u="kristoffer" data-d="kodnyx.com" data-s="E-Lkw im Depot laden: Anfrage" data-b="Anzahl Lkw: &#10;Kilometer pro Tag: &#10;Netzanschluss in kW: &#10;Standort (PLZ): &#10;">E-Mail schreiben</a>
+</section>
+
+<p class="note basis">Kodnyx entwickelt den DC Explorer, eine Software für die Planung von Ladedepots. Damit ist dieses Beispiel gerechnet, über 15 Jahre und mit den Netzentgelten von 2026. Die Preise für Strom, Lkw und Depot sind Schätzwerte.</p>
+</article>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span>© 2026 Kodnyx</span>
+    <a href="/imprint.html">Impressum</a>
+    <a href="/datenschutz.html">Datenschutz</a>
+    <span class="foot-spacer"></span>
+    <a href="https://www.linkedin.com/company/kodnyx/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+<div id="cookie-banner" role="dialog" aria-label="Cookie-Hinweis">
+  <div class="cookie-inner">
+    <p>Wir nutzen Google Analytics, um zu verstehen, wie Besucher diese Seite verwenden. <a href="/datenschutz.html">Datenschutz</a></p>
+    <div class="cookie-btns">
+      <button class="cookie-accept" id="cookie-accept" type="button">Einverstanden</button>
+      <button class="cookie-decline" id="cookie-decline" type="button">Ablehnen</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // Menü auf schmalen Bildschirmen
+    var nav = document.getElementById('nav');
+    var menuBtn = document.getElementById('menuBtn');
+    function setMenu(open) {
+      nav.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+    });
+
+    // E-Mail-Adresse nie im Klartext im Quelltext; Betreff und Angaben sind vorausgefüllt
+    document.querySelectorAll('a.mail-link').forEach(function (a) {
+      a.href = 'mailto:' + a.getAttribute('data-u') + '@' + a.getAttribute('data-d')
+        + '?subject=' + encodeURIComponent(a.getAttribute('data-s'))
+        + '&body=' + encodeURIComponent(a.getAttribute('data-b').replace(/\n/g, '\r\n'));
+    });
+
+    var banner = document.getElementById('cookie-banner');
+    function loadGA() {
+      var sc = document.createElement('script');
+      sc.async = true;
+      sc.src = 'https://www.googletagmanager.com/gtag/js?id=G-WJ4861VRQT';
+      document.head.appendChild(sc);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-WJ4861VRQT', { anonymize_ip: true });
+    }
+    var consent = null;
+    try { consent = localStorage.getItem('cookie-consent'); } catch (e) {}
+    if (consent === 'accepted') {
+      loadGA();
+    } else if (!consent) {
+      banner.classList.add('show');
+    }
+    function setConsent(value) {
+      try { localStorage.setItem('cookie-consent', value); } catch (e) {}
+      banner.classList.remove('show');
+      if (value === 'accepted') loadGA();
+    }
+    document.getElementById('cookie-accept').addEventListener('click', function () { setConsent('accepted'); });
+    document.getElementById('cookie-decline').addEventListener('click', function () { setConsent('declined'); });
+  })();
+</script>
+</body>
+</html>
