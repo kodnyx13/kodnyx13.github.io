@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commercial battery storage: cost and when it pays off | Kodnyx</title>
+  <meta name="description" content="What does commercial battery storage cost, and when is it worth it? Worked through for a German metalworking company: solar power, peak demand and market prices." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://kodnyx.com/en/use-cases/commercial-battery-storage" />
+  <link rel="alternate" hreflang="de" href="https://kodnyx.com/use-cases/batteriespeicher-gewerbe" />
+  <link rel="alternate" hreflang="en" href="https://kodnyx.com/en/use-cases/commercial-battery-storage" />
+  <link rel="alternate" hreflang="x-default" href="https://kodnyx.com/use-cases/batteriespeicher-gewerbe" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:site_name" content="Kodnyx" />
+  <meta property="og:url" content="https://kodnyx.com/en/use-cases/commercial-battery-storage" />
+  <meta property="og:title" content="Commercial battery storage: what it costs and when it pays off" />
+  <meta property="og:description" content="What does commercial battery storage cost, and when is it worth it? Worked through for a German metalworking company: solar power, peak demand and market prices." />
+  <meta name="twitter:card" content="summary" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://kodnyx.com/en/use-cases/commercial-battery-storage#article",
+  "mainEntityOfPage": "https://kodnyx.com/en/use-cases/commercial-battery-storage",
+  "headline": "Commercial battery storage: what it costs and when it pays off",
+  "description": "What does commercial battery storage cost, and when is it worth it? Worked through for a German metalworking company: solar power, peak demand and market prices.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://kodnyx.com/#kristoffer-moeller",
+    "name": "Kristoffer Möller",
+    "honorificPrefix": "Dr.",
+    "jobTitle": "Co-Founder",
+    "url": "https://www.linkedin.com/in/kristoffer-moeller/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://kodnyx.com/#organization",
+    "name": "Kodnyx",
+    "url": "https://kodnyx.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://kodnyx.com/assets/apple-touch-icon.png"
+    }
+  }
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/assets/favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2" />
+<style>
+  :root {
+    --teal: #0E4C52; --teal-deep: #0A3A3F; --teal-light: #5FB7B0;
+    --paper: #FFFFFF; --mist: #F4F6F5; --ink: #0D1F22; --ink-mid: #3A5C60;
+    --line: rgba(14,76,82,.14);
+    --font: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    --nav-h: 66px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 20px); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; font-family: var(--font); color: var(--ink); background: var(--paper);
+    font-size: 15.5px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
+  p { margin: 0; text-wrap: pretty; }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── nav ──────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: var(--teal);
+  }
+  .nav-inner {
+    max-width: 980px; margin: 0 auto; padding: 0 24px;
+    height: var(--nav-h);
+    display: flex; align-items: center; gap: 26px;
+  }
+  .nav-logo img { height: 30px; display: block; }
+  .nav-links { display: flex; gap: 24px; margin-left: auto; align-items: center; }
+  .nav-links a {
+    color: #DCEBE9; text-decoration: none; font-size: 14.5px; font-weight: 500;
+  }
+  .nav-links a:hover { color: #fff; }
+  .lang-btn {
+    background: none; border: none; color: #DCEBE9;
+    font: 600 13px var(--font); letter-spacing: .06em;
+    padding: 5px 4px; cursor: pointer;
+  }
+  .lang-btn:hover { color: #fff; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 700;
+    font-size: 15px; padding: 12px 22px; border-radius: 6px;
+    border: none; cursor: pointer;
+  }
+  .btn-light { background: var(--paper); color: var(--teal); }
+  .btn-light:hover { background: #E8F1F0; }
+  .btn-ghost {
+    background: none; color: #fff; border: 1px solid rgba(255,255,255,.45);
+    font-weight: 600;
+  }
+  .btn-ghost:hover { border-color: #fff; }
+  .nav-cta { padding: 9px 16px; font-size: 14px; }
+  .nav-links a { white-space: nowrap; }
+
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .menu-btn {
+    display: none; background: none; border: 1px solid rgba(255,255,255,.45);
+    border-radius: 6px; width: 42px; height: 38px; cursor: pointer; padding: 0;
+    align-items: center; justify-content: center;
+  }
+  .menu-btn span, .menu-btn span::before, .menu-btn span::after {
+    display: block; width: 18px; height: 2px; background: #fff; position: relative; content: "";
+  }
+  .menu-btn span::before { position: absolute; top: -6px; }
+  .menu-btn span::after { position: absolute; top: 6px; }
+  @media (max-width: 960px) {
+    .menu-btn { display: inline-flex; }
+    .nav-links {
+      display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0; margin: 0;
+      background: var(--teal); border-top: 1px solid rgba(255,255,255,.12);
+      padding: 6px 0 14px; box-shadow: 0 14px 30px rgba(0,0,0,.18);
+    }
+    nav.open .nav-links { display: flex; }
+    .nav-links a { padding: 12px 24px; font-size: 16px; }
+    .nav-right { margin-left: auto; }
+  }
+  @media (max-width: 420px) {
+    .nav-inner { gap: 10px; padding: 0 16px; }
+    .nav-right { gap: 8px; }
+    .nav-cta { padding: 8px 12px; font-size: 13.5px; }
+    .nav-logo img { height: 26px; }
+  }
+  .lang-btn { display: inline-flex; align-items: center; height: 38px; line-height: 1; padding: 0 4px; text-decoration: none; }
+
+  /* ── hero ─────────────────────────────────────── */
+  .hero { background: var(--teal); color: #fff; padding: calc(var(--nav-h) + 64px) 0 64px; text-align: center; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8ACDC7; }
+  .hero h1 { font-size: clamp(28px, 4.2vw, 46px); font-weight: 800; letter-spacing: -0.02em; margin: 14px auto 22px; max-width: 860px; }
+  .byline { font-size: 15px; color: #C9DEDC; }
+  .byline a { color: #fff; }
+
+  /* ── Artikel ──────────────────────────────────── */
+  .art { max-width: 808px; padding-top: 52px; padding-bottom: 76px; }
+  .art p + p { margin-top: 14px; }
+  .art a { color: var(--teal); font-weight: 600; }
+  .art section { margin-top: 52px; }
+  .art h2 { font-size: clamp(23px, 3.2vw, 32px); font-weight: 800; letter-spacing: -0.015em; color: var(--teal); margin-bottom: 16px; }
+  .brief { background: var(--mist); border-radius: 12px; padding: 26px 30px; }
+  .art .brief h2 { font-size: 20px; margin-bottom: 14px; }
+  .brief ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .toc { margin-top: 32px; }
+  .toc h2 { font-size: 16px; margin-bottom: 10px; letter-spacing: 0; }
+  .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .example { margin-top: 32px; }
+  .tbl { width: 100%; border-collapse: collapse; margin: 24px 0 10px; font-variant-numeric: tabular-nums; }
+  .tbl caption { text-align: left; font-weight: 700; padding-bottom: 10px; }
+  .tbl th, .tbl td { text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .tbl thead th { font-size: 13.5px; color: var(--ink-mid); font-weight: 600; }
+  .tbl tbody th { font-weight: 600; }
+  .tbl td, .tbl thead th + th { text-align: right; padding-left: 14px; padding-right: 0; }
+  .tbl td { white-space: nowrap; }
+  .tbl .sum th, .tbl .sum td { font-weight: 800; color: var(--teal); }
+  .note { font-size: 13.5px; color: var(--ink-mid); }
+  .art .note + p { margin-top: 24px; }
+  .contact { background: var(--teal); color: #fff; border-radius: 12px; padding: 32px 34px 34px; }
+  .art .contact h2 { color: #fff; font-size: 26px; }
+  .contact p { color: #E3EFEE; }
+  .art .contact .btn { color: var(--teal); font-weight: 700; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .art .contact .cta .btn-ghost { color: #fff; font-weight: 600; }
+  .art section ul { margin: 14px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .art ul + p { margin-top: 14px; }
+  .basis { margin-top: 32px; }
+
+  footer { background: var(--teal-deep); color: #9FB9B7; padding: 30px 0; font-size: 13.5px; }
+  .foot-inner { max-width: 980px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; }
+  footer a { color: #C9DEDC; text-decoration: none; }
+  footer a:hover { color: #fff; }
+  .foot-spacer { flex: 1; }
+  :focus-visible { outline: 2px solid var(--teal-light); outline-offset: 2px; }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    .hero { padding: calc(var(--nav-h) + 40px) 0 44px; }
+    .art { padding-top: 32px; padding-bottom: 56px; }
+    .art section { margin-top: 44px; }
+    .brief, .contact { padding: 22px 20px 24px; }
+    .tbl { font-size: 14px; }
+    .tbl td, .tbl thead th + th { padding-left: 10px; white-space: normal; }
+    .tbl tbody th { overflow-wrap: break-word; hyphens: auto; }
+  }
+
+  /* cookie banner */
+  #cookie-banner {
+    display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
+    background: var(--teal-deep); color: #C9DEDC;
+    padding: 14px 24px; border-top: 1px solid rgba(255,255,255,.1);
+  }
+  #cookie-banner.show { display: block; }
+  .cookie-inner {
+    max-width: 1060px; margin: 0 auto;
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .cookie-inner p { font-size: 13px; line-height: 1.5; flex: 1; min-width: 260px; }
+  .cookie-inner a { color: #fff; text-decoration: underline; }
+  .cookie-btns { display: flex; gap: 10px; }
+  .cookie-accept {
+    background: var(--paper); color: var(--teal);
+    border: none; border-radius: 6px; padding: 9px 18px;
+    font: 700 13px var(--font); cursor: pointer;
+  }
+  .cookie-accept:hover { background: #E8F1F0; }
+  .cookie-decline {
+    background: none; color: #C9DEDC;
+    border: 1px solid rgba(255,255,255,.4); border-radius: 6px; padding: 9px 18px;
+    font: 600 13px var(--font); cursor: pointer;
+  }
+  .cookie-decline:hover { color: #fff; border-color: #fff; }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="/?lang=en" class="nav-logo" aria-label="Kodnyx home page"><img src="/kodnyx_white_teal.png" alt="Kodnyx" /></a>
+    <div class="nav-links" id="navLinks">
+      <a href="/?lang=en#wege">How it works</a>
+      <a href="/?lang=en#industrie">Industry</a>
+      <a href="/?lang=en#refs">References</a>
+      <a href="/?lang=en#about">About</a>
+      <a href="/en/use-cases/electric-truck-depot-charging">Use Cases</a>
+      <a href="/whitepaper">White paper</a>
+    </div>
+    <div class="nav-right">
+      <a class="lang-btn" href="/use-cases/batteriespeicher-gewerbe" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a>
+      <a class="btn btn-ghost nav-cta" href="https://outlook.office.com/bookwithme/user/9130846c184547bda8a00d228ad83d8a%40kodnyx.com?anonymous&amp;ep=bwmEmailSignature" target="_blank" rel="noopener">Book a demo</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Battery storage</p>
+    <h1>Commercial battery storage: what it costs and when it pays off</h1>
+    <p class="byline">By <a href="https://www.linkedin.com/in/kristoffer-moeller/" target="_blank" rel="noopener">Dr. Kristoffer Möller</a>, Kodnyx. Last updated: <time datetime="2026-12-30">30&nbsp;December&nbsp;2026</time></p>
+  </div>
+</header>
+
+<article class="wrap art">
+<div class="brief">
+<h2>In brief</h2>
+<ul>
+<li>A 100&nbsp;kWh battery costs a business about €28,000. Installation is extra.</li>
+<li>It can earn that money back in three ways: it stores solar power for the evening, it cuts peak demand, and it buys electricity when the market price is low.</li>
+<li>In our example, no single one of these is enough. From 2029, there is little left to save on peak demand in Germany, but buying at low prices is becoming more attractive.</li>
+<li>A battery has a good chance of paying off when it does several jobs, or when it replaces a larger grid connection.</li>
+</ul>
+</div>
+
+<div class="toc">
+<h2 id="toc">Contents</h2>
+<ul aria-labelledby="toc">
+<li><a href="#solar">Do commercial solar panels need a battery?</a></li>
+<li><a href="#cost">How much does a commercial battery cost?</a></li>
+<li><a href="#more-solar">Does a larger battery pay off with more solar power?</a></li>
+<li><a href="#peak-demand">Is a battery worth it for peak shaving?</a></li>
+<li><a href="#trading">Can a battery make money from electricity prices?</a></li>
+<li><a href="#when">When is commercial battery storage worth it?</a></li>
+</ul>
+</div>
+
+<p class="example"><b>Our example:</b> A metalworking company in Freiburg, Germany, uses 4.2 million kWh of electricity a year. The calculation uses a typical load profile, real weather data and the local grid fees. All figures and rules apply to Germany.</p>
+
+<section id="solar">
+<h2>Do commercial solar panels need a battery?</h2>
+<p>The company wants solar power from its own roof and asks for a quote. The quote lists 500&nbsp;kWp of solar panels and, one line below, a battery. The owner is quickly sure about the panels. But is the battery needed too?</p>
+<p>The panels pay off on their own. The machines run during the day and use 94% of the solar power the moment it is produced. The company no longer has to buy that electricity for about 15 cents per kilowatt-hour.</p>
+<table class="tbl">
+<caption>Solar panels, 500&nbsp;kWp</caption>
+<tbody>
+<tr><th scope="row">Cost, installed</th><td>€275,000</td></tr>
+<tr><th scope="row">Saving in the first year</th><td>€81,000</td></tr>
+<tr class="sum"><th scope="row">Paid back</th><td>after just over 3.5 years</td></tr>
+</tbody>
+</table>
+<p class="note">Excluding VAT. Yearly maintenance is included at 1% of the cost.</p>
+<p>That leaves almost no solar power for a battery to store. A 150&nbsp;kWh battery would save about €800 a year, which is roughly what its maintenance costs.</p>
+</section>
+<section id="cost">
+<h2>How much does a commercial battery cost?</h2>
+<p>We assume €280 per kilowatt-hour of storage. This does not include installation, because that cost differs a lot from site to site.</p>
+<table class="tbl">
+<caption>Estimated cost, excluding VAT</caption>
+<thead><tr><th scope="col">Size</th><th scope="col">Battery without installation</th></tr></thead>
+<tbody>
+<tr><th scope="row">100&nbsp;kWh</th><td>€28,000</td></tr>
+<tr><th scope="row">150&nbsp;kWh</th><td>€42,000</td></tr>
+<tr><th scope="row">1,000&nbsp;kWh</th><td>€280,000</td></tr>
+</tbody>
+</table>
+<p>The price alone says little, though. What matters is how often the battery has something to do.</p>
+</section>
+<section id="more-solar">
+<h2>Does a larger battery pay off with more solar power?</h2>
+<p>This is the obvious next idea. The company could cover the whole roof and build 1,500&nbsp;kWp instead of 500. On sunny days and at weekends there would be plenty of power left over, and a 1,000&nbsp;kWh battery could store it for the evening.</p>
+<p>The company would then use 83% of its solar power itself instead of 73%, and save another €9,700 a year. The battery costs €280,000, so it would take about 30 years to pay back. No battery lasts that long.</p>
+<p>The company can also sell the surplus to the grid, but that no longer brings in much. In 2025, solar power was worth only 4.5 cents per kilowatt-hour on average on the German power exchange. Our <a href="/whitepaper" hreflang="de">white paper on selling solar power</a> (in German) explains why. The solar panels should therefore match what the company uses, not just the size of the roof.</p>
+</section>
+<section id="peak-demand">
+<h2>Is a battery worth it for peak shaving?</h2>
+<p>Many batteries are sold on this argument, and until now it was a good one. The company pays its grid operator about €205,000 a year for its highest peak in demand. A small 150&nbsp;kWh battery steps in at those moments and saves about €13,000 a year.</p>
+<p>This changes in 2029 for companies that use more than 100,000&nbsp;kWh a year, because the German regulator <a href="https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261223_Agnes.html" target="_blank" rel="noopener">has set new rules for grid fees</a> (in German). Companies will book their capacity in advance for the next year. Short peaks above that are still allowed, and only the few kilowatt-hours above the limit cost more. Our company can simply book less capacity, and it does not need a battery to do so.</p>
+<p>That leaves two years in which the battery saves €26,000 at most. It cost €42,000.</p>
+</section>
+<section id="trading">
+<h2>Can a battery make money from electricity prices?</h2>
+<p>Yes, and this is becoming more important. Electricity on the exchange is often cheap at midday and expensive in the evening. A battery charges in the cheap hours and supplies the company in the expensive ones. This needs an electricity contract that follows the exchange price, and a control system that does not create a new peak while the battery is charging.</p>
+<p>At the exchange prices of 2025, a 1,000&nbsp;kWh battery earns a company with such a contract about €20,000 to €30,000 a year after maintenance. How much depends on the size of the solar system. The more prices move during the day, the more the battery earns, and they moved much more in 2026 than in 2023. In some years, such a contract costs less than a fixed price, in others more.</p>
+<p>For our company, that is not yet enough to justify €280,000 plus installation. It builds the solar panels first and leaves room for a battery. Once there is a second job for it, the company will calculate again.</p>
+</section>
+<section id="when">
+<h2>When is commercial battery storage worth it?</h2>
+<p>The answer can be different for other businesses. A battery has a good chance of paying off in these cases:</p>
+<ul>
+<li><b>The grid connection is too small.</b> New machines or chargers need more power, and a larger connection is expensive or takes years. Our example with <a href="/en/use-cases/electric-truck-depot-charging">electric trucks at a depot</a> shows how a battery helps.</li>
+<li><b>The business works mainly in the evening and at night.</b> Then a lot of solar power is left over at midday and needed later.</li>
+<li><b>The battery has several jobs.</b> The same battery can store solar power, buy electricity when it is cheap and take load off the grid connection.</li>
+</ul>
+</section>
+
+<section class="contact" id="contact">
+<h2>Is a battery worth it for your business?</h2>
+<p>For a first assessment, we only need your location and your approximate electricity use per year. We take the rest from public data. For a detailed calculation, we then use your own load profile.</p>
+<div class="cta">
+<a class="btn btn-light mail-link" href="/?lang=en#about" data-u="kristoffer" data-d="kodnyx.com" data-s="Battery storage for our business" data-b="Hello Kristoffer,&#10;&#10;We would like to know if a battery makes sense for our business.&#10;&#10;- Location: &#10;- Electricity use per year, roughly: &#10;&#10;Best regards&#10;">Write an email</a>
+<a class="btn btn-ghost" href="https://outlook.office.com/bookwithme/user/9130846c184547bda8a00d228ad83d8a%40kodnyx.com?anonymous&amp;ep=bwmEmailSignature" target="_blank" rel="noopener">Book a meeting</a>
+</div>
+</section>
+
+<p class="note basis">Kodnyx develops the DC Explorer, software for planning solar panels, batteries and charging depots. This example was calculated with it, over 15 years and with the grid fees of 2026. We calculated the electricity price section separately. The prices for electricity, solar panels and the battery are estimates.</p>
+</article>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span>© 2026 Kodnyx</span>
+    <a href="/imprint.html">Imprint</a>
+    <a href="/datenschutz.html">Privacy</a>
+    <span class="foot-spacer"></span>
+    <a href="https://www.linkedin.com/company/kodnyx/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+<div id="cookie-banner" role="dialog" aria-label="Cookie notice">
+  <div class="cookie-inner">
+    <p>We use Google Analytics to understand how visitors use this site. <a href="/datenschutz.html">Privacy</a></p>
+    <div class="cookie-btns">
+      <button class="cookie-accept" id="cookie-accept" type="button">Accept</button>
+      <button class="cookie-decline" id="cookie-decline" type="button">Decline</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // Menü auf schmalen Bildschirmen
+    var nav = document.getElementById('nav');
+    var menuBtn = document.getElementById('menuBtn');
+    function setMenu(open) {
+      nav.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+    });
+
+    // E-Mail-Adresse nie im Klartext im Quelltext; Betreff und Angaben sind vorausgefüllt
+    document.querySelectorAll('a.mail-link').forEach(function (a) {
+      a.href = 'mailto:' + a.getAttribute('data-u') + '@' + a.getAttribute('data-d')
+        + '?subject=' + encodeURIComponent(a.getAttribute('data-s'))
+        + '&body=' + encodeURIComponent(a.getAttribute('data-b').replace(/\n/g, '\r\n'));
+    });
+
+    var banner = document.getElementById('cookie-banner');
+    function loadGA() {
+      var sc = document.createElement('script');
+      sc.async = true;
+      sc.src = 'https://www.googletagmanager.com/gtag/js?id=G-WJ4861VRQT';
+      document.head.appendChild(sc);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-WJ4861VRQT', { anonymize_ip: true });
+    }
+    var consent = null;
+    try { consent = localStorage.getItem('cookie-consent'); } catch (e) {}
+    if (consent === 'accepted') {
+      loadGA();
+    } else if (!consent) {
+      banner.classList.add('show');
+    }
+    function setConsent(value) {
+      try { localStorage.setItem('cookie-consent', value); } catch (e) {}
+      banner.classList.remove('show');
+      if (value === 'accepted') loadGA();
+    }
+    document.getElementById('cookie-accept').addEventListener('click', function () { setConsent('accepted'); });
+    document.getElementById('cookie-decline').addEventListener('click', function () { setConsent('declined'); });
+  })();
+</script>
+</body>
+</html>
